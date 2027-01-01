@@ -5,16 +5,9 @@ import tape1 from "../assets/textures/tape-1.webp";
 import tape2 from "../assets/textures/tape-2.webp";
 import { getRandomTilt } from "../helpers/getRandomTilt";
 
-// A strip of masking tape with torn ends. Purely decorative: position it with
-// `class` inside a relative parent (one that doesn't clip its overflow), and
-// it will pick its own strip and lean a little differently each time.
-interface Props {
-  class?: string;
-  /** How far, in degrees, the strip may lean either side of straight. */
-  tilt?: number;
-}
-
-const { class: className, tilt = 5 } = Astro.props;
+// A strip of masking tape with torn ends, holding up the top edge of its
+// parent. Purely decorative. The parent needs to be relative and mustn't clip
+// its overflow.
 const tape = sample([tape1, tape2]);
 ---
 
@@ -26,9 +19,6 @@ const tape = sample([tape1, tape2]);
   height="28"
   loading="lazy"
   decoding="async"
-  class:list={[
-    "pointer-events-none absolute z-10 h-7 w-23 max-w-none drop-shadow-[0_1px_1px_rgb(0_0_0/0.3)] select-none slow-connection:hidden dark:brightness-80",
-    className,
-  ]}
-  style={`rotate: ${getRandomTilt(tilt)}`}
+  class="pointer-events-none absolute -top-3.5 left-1/2 z-10 -ml-11 h-7 w-23 max-w-none drop-shadow-[0_1px_1px_rgb(0_0_0/0.3)] select-none slow-connection:hidden dark:brightness-80"
+  style={`rotate: ${getRandomTilt(8)}`}
 />
