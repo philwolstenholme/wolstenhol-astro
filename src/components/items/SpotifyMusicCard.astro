@@ -26,6 +26,7 @@ const imageUrl2x = artist.images[0]
   : "";
 const bpm = artist.top_track?.features?.tempo ?? 0;
 const tempoAnimationDuration = bpm > 0 ? `${1 / (bpm / 60) / 2}s` : undefined;
+const ringWearOpacity = (0.35 + Math.random() * 0.4).toFixed(2);
 const grainOpacity = Math.round((0.3 + Math.random() * 0.2) * 100) / 100;
 ---
 
@@ -38,7 +39,7 @@ const grainOpacity = Math.round((0.3 + Math.random() * 0.2) * 100) / 100;
   style={tempoAnimationDuration
     ? `animation-duration: ${tempoAnimationDuration}`
     : undefined}
-  class="card-music contain-content group/card relative flex w-full select-none overflow-hidden rounded bg-linear-to-b from-spotify to-black shadow-hard"
+  class="card-music contain-content group/card relative flex w-full select-none overflow-hidden rounded bg-linear-to-b from-spotify to-black shadow-paper"
 >
   <h3 class="sr-only">{artist.name}</h3>
 
@@ -46,6 +47,13 @@ const grainOpacity = Math.round((0.3 + Math.random() * 0.2) * 100) / 100;
     aria-hidden="true"
     class="opacity-grunge pointer-events-none absolute inset-0 mix-blend-soft-light"
     style={`--opacity: ${grainOpacity}; filter: url(#spotify-grain);`}
+  >
+  </div>
+
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-1 rounded card-music__ring-wear slow-connection:hidden"
+    style={`rotate: ${90 * (index % 4)}deg; opacity: ${ringWearOpacity}`}
   >
   </div>
 
@@ -155,3 +163,11 @@ const grainOpacity = Math.round((0.3 + Math.random() * 0.2) * 100) / 100;
     )
   }
 </article>
+
+<style>
+  /* The ghost of a record worn through its cardboard sleeve. */
+  .card-music__ring-wear {
+    background-image: url("../../assets/textures/ring-wear.webp");
+    background-size: 100% 100%;
+  }
+</style>
