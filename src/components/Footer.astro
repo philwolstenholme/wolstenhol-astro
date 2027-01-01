@@ -3,6 +3,8 @@ import Angle from "./Angle.astro";
 import Content from "./Content.astro";
 import CurvyArrow from "./icons/CurvyArrow.astro";
 import StyledTextLink from "./StyledTextLink.astro";
+
+const ahaStackUrl = "https://flaviocopes.com/the-aha-stack/";
 ---
 
 <Angle
@@ -15,15 +17,14 @@ import StyledTextLink from "./StyledTextLink.astro";
     <div class="grid gap-8 md:grid-cols-2">
       <div class="space-y-4">
         <p>
-          &copy; <span title="🎂">1989</span>-{new Date().getFullYear()} Phil Wolstenholme
-          unless otherwise stated (there might be the odd Creative Commons license
-          image within articles)
+          &copy; <span title="🎂">1989</span>-{new Date().getFullYear()} Phil
+          Wolstenholme unless otherwise stated (there might be the odd Creative
+          Commons license image within articles)
         </p>
         <p>
           Built with Astro, HTMX, and Alpine - the{" "}
-          <StyledTextLink href="https://flaviocopes.com/the-aha-stack/"
-            >AHA Stack</StyledTextLink
-          >. Hosted on Netlify.
+          <StyledTextLink href={ahaStackUrl}>AHA Stack</StyledTextLink>. Hosted
+          on Netlify.
         </p>
         <div class="space-y-2">
           <p>Pulls in API data from:</p>
@@ -38,9 +39,7 @@ import StyledTextLink from "./StyledTextLink.astro";
           </ul>
         </div>
         <p>
-          <StyledTextLink
-            href="https://www.freepik.com/free-photo/white-grungy-wall-textured-background_15599830.htm"
-          >
+          <StyledTextLink href="https://www.freepik.com/free-photo/white-grungy-wall-textured-background_15599830.htm">
             [One of the grunge textures] Image by rawpixel.com
           </StyledTextLink>{" "}
           on Freepik.
@@ -69,9 +68,11 @@ import StyledTextLink from "./StyledTextLink.astro";
             }
           "
         >
-          This page fully loaded in <span x-text="time" class="font-mono"
-            >?.??</span
-          > seconds.
+          This page fully loaded in{" "}
+          <span x-text="time" class="font-mono">
+            ?.??
+          </span>{" "}
+          seconds.
         </p>
       </div>
     </div>

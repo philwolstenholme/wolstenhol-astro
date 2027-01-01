@@ -34,7 +34,8 @@ const { artists, randomGenres } = data.data;
         type="fractalNoise"
         baseFrequency="0.65"
         numOctaves="3"
-        stitchTiles="stitch"></feTurbulence>
+        stitchTiles="stitch"
+      ></feTurbulence>
       <feColorMatrix type="saturate" values="0"></feColorMatrix>
     </filter>
   </defs>
@@ -48,13 +49,11 @@ const { artists, randomGenres } = data.data;
       theme="spotify"
       scrollFull={true}
     >
-      {
-        (artists as SpotifyArtist[]).map((artist, i) => (
-          <li tabindex="-1" class="relative shrink-0 grow-0 snap-center">
-            <SpotifyMusicCard artist={artist} index={i} />
-          </li>
-        ))
-      }
+      {(artists as SpotifyArtist[]).map((artist, i) => (
+        <li tabindex="-1" class="relative shrink-0 grow-0 snap-center">
+          <SpotifyMusicCard artist={artist} index={i} />
+        </li>
+      ))}
     </HorizontalScroller>
     <SpotifyAudioController artists={artists as SpotifyArtist[]} />
   </div>
@@ -66,9 +65,9 @@ const { artists, randomGenres } = data.data;
   </p>
   <p class="mt-2 pb-0.5 text-xs">
     Press the pause icon or the{" "}
-    <kbd
-      class="rounded border border-gray-300 bg-white p-0.5 dark:border-stone-600 dark:bg-stone-800"
-      >esc</kbd
-    > key to stop.
+    <kbd class="rounded border border-gray-300 bg-white p-0.5 dark:border-stone-600 dark:bg-stone-800">
+      esc
+    </kbd>{" "}
+    key to stop.
   </p>
 </Section>

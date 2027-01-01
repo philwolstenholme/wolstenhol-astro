@@ -28,17 +28,15 @@ const urlToHostname = (url: string) => new URL(url).hostname;
       <article>
         <PageHeader title="Work">
           <p class="highlight-links links-underline">
-            I've helped design and build websites for <a
-              href="#london-transport-museum">museums</a
-            >, a{" "}
+            I've helped design and build websites for{" "}
+            <a href="#london-transport-museum">museums</a>, a{" "}
             <a href="#university-of-west-london">few</a>{" "}
             <a href="#manchester-metropolitan-university">different</a>{" "}
-            <a href="#durham-university">universities</a> (3!), <a
-              href="#london-gov-uk">regional</a
-            > and <a href="#report-wreck-material">national</a> government, <a
-              href="#co-op-delivery">Co-op</a
-            >, as well as the odd <a href="#project-nelson">aircraft carrier</a
-            >…
+            <a href="#durham-university">universities</a> (3!),{" "}
+            <a href="#london-gov-uk">regional</a> and{" "}
+            <a href="#report-wreck-material">national</a> government,{" "}
+            <a href="#co-op-delivery">Co-op</a>, as well as the odd{" "}
+            <a href="#project-nelson">aircraft carrier</a>…
           </p>
           <p>
             I enjoy producing modern, fast-performing sites that don't lose
@@ -53,49 +51,47 @@ const urlToHostname = (url: string) => new URL(url).hostname;
           years.
         </p>
         <ul class="space-y-14 md:space-y-20">
-          {
-            items.map(({ data, Content }, index) => (
-              <li
-                tabindex="-1"
-                class="card--portfolio transition-transform"
-                id={slugify(data.name)}
-              >
-                <div class="flex grid-cols-2 flex-col gap-10 md:grid">
-                  {data.cloudinarySuffix && (
-                    <div class={index % 2 !== 0 ? "col-start-2" : ""}>
-                      <PortfolioScreenshot
-                        cloudinarySuffix={data.cloudinarySuffix}
-                        color={data.color}
-                        href={
-                          data.url && !data.prevent_link ? data.url : undefined
-                        }
-                        alt={
-                          data.url
-                            ? `${urlToHostname(data.url)} screenshot`
-                            : `${data.name} screenshot`
-                        }
-                        eager={index === 0}
-                      />
-                    </div>
-                  )}
-                  <div
-                    class={
-                      data.cloudinarySuffix && index % 2 !== 0
-                        ? "col-start-1 row-start-1"
-                        : ""
-                    }
-                  >
-                    <h3 class="mb-4 font-serif text-2xl font-bold xl:mb-5 xl:text-4xl">
-                      {data.name}
-                    </h3>
-                    <div class="links-underline [&_li]:mb-2 [&_ul]:list-disc [&_ul]:pl-5">
-                      <Content />
-                    </div>
+          {items.map(({ data, Content }, index) => (
+            <li
+              tabindex="-1"
+              class="card--portfolio transition-transform"
+              id={slugify(data.name)}
+            >
+              <div class="flex grid-cols-2 flex-col gap-10 md:grid">
+                {data.cloudinarySuffix && (
+                  <div class={index % 2 !== 0 ? "col-start-2" : ""}>
+                    <PortfolioScreenshot
+                      cloudinarySuffix={data.cloudinarySuffix}
+                      color={data.color}
+                      href={
+                        data.url && !data.prevent_link ? data.url : undefined
+                      }
+                      alt={
+                        data.url
+                          ? `${urlToHostname(data.url)} screenshot`
+                          : `${data.name} screenshot`
+                      }
+                      eager={index === 0}
+                    />
+                  </div>
+                )}
+                <div
+                  class={
+                    data.cloudinarySuffix && index % 2 !== 0
+                      ? "col-start-1 row-start-1"
+                      : ""
+                  }
+                >
+                  <h3 class="mb-4 font-serif text-2xl font-bold xl:mb-5 xl:text-4xl">
+                    {data.name}
+                  </h3>
+                  <div class="links-underline [&_li]:mb-2 [&_ul]:list-disc [&_ul]:pl-5">
+                    <Content />
                   </div>
                 </div>
-              </li>
-            ))
-          }
+              </div>
+            </li>
+          ))}
         </ul>
       </article>
     </Content>

@@ -38,25 +38,21 @@ const posts = sortBy(collection, [(entry) => entry.data.created_at])
     x-init="initMasonry()"
     x-on:resize.window.debounce="initMasonry()"
   >
-    {
-      posts.map((post) => (
-        <li class="posts-grid__item">
-          <BlueskyPostCard item={post} />
-        </li>
-      ))
-    }
+    {posts.map((post) => (
+      <li class="posts-grid__item">
+        <BlueskyPostCard item={post} />
+      </li>
+    ))}
     <!-- colcade column placeholders: colcade distributes items into these divs.
          colcade filters out display:none columns, so responsive hiding works. -->
     <li class="posts-grid__col flex flex-col gap-5" aria-hidden="true"></li>
     <li
       class="posts-grid__col hidden flex-col gap-5 md:flex"
       aria-hidden="true"
-    >
-    </li>
+    ></li>
     <li
       class="posts-grid__col hidden flex-col gap-5 xl:flex"
       aria-hidden="true"
-    >
-    </li>
+    ></li>
   </ul>
 </Section>

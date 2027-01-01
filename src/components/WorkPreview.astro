@@ -27,31 +27,29 @@ const items = sorted.slice(0, 3);
     A selection of websites/web applications I've helped design and build.
   </Lede>
   <ul class="mt-8 grid gap-6 sm:grid-cols-3">
-    {
-      items.map((entry) => {
-        const { data } = entry;
-        const workPageHref = `/work#${slugify(data.name)}`;
-        return (
-          <li class="card--portfolio transition-transform">
-            {data.cloudinarySuffix && (
-              <PortfolioScreenshot
-                cloudinarySuffix={data.cloudinarySuffix}
-                color={data.color}
-                href={workPageHref}
-                ariaLabel={data.name}
-                alt=""
-                imgClass="w-full aspect-[137/86]"
-              />
-            )}
-            <p class="mt-3 font-serif font-bold text-lg">
-              <a href={workPageHref} class="hover:underline">
-                {data.name}
-              </a>
-            </p>
-          </li>
-        );
-      })
-    }
+    {items.map((entry) => {
+      const { data } = entry;
+      const workPageHref = `/work#${slugify(data.name)}`;
+      return (
+        <li class="card--portfolio transition-transform">
+          {data.cloudinarySuffix && (
+            <PortfolioScreenshot
+              cloudinarySuffix={data.cloudinarySuffix}
+              color={data.color}
+              href={workPageHref}
+              ariaLabel={data.name}
+              alt=""
+              imgClass="w-full aspect-[137/86]"
+            />
+          )}
+          <p class="mt-3 font-serif font-bold text-lg">
+            <a href={workPageHref} class="hover:underline">
+              {data.name}
+            </a>
+          </p>
+        </li>
+      );
+    })}
   </ul>
   <p class="mt-6">
     <ScrollerButton href="/work">

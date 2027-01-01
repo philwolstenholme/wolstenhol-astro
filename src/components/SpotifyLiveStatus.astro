@@ -1,5 +1,4 @@
 ---
-
 ---
 
 <div
@@ -24,12 +23,15 @@
       <time
         class="tabular-nums tracking-tight uppercase"
         x-ref="label"
-        x-bind:datetime="data.playedAt ?? ''"></time>:&nbsp;
+        x-bind:datetime="data.playedAt ?? ''"
+      ></time>
+      :&nbsp;
       <span class="sr-only">I just finished listening to</span>
       <a
         x-bind:href="data.trackUrl ?? '#'"
         x-text="`${data.name} — ${data.artistList}`"
-        class="font-semibold"></a>
+        class="font-semibold"
+      ></a>
     </p>
   </div>
 </div>

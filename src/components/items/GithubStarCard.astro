@@ -45,52 +45,50 @@ const animationDuration = (((hash >> 8) % 100) / 100 + 0.1).toFixed(2);
   >
     {star.full_name}
   </a>
-  {
-    hasSensibleDescription && (
-      <div class="p-4 border-t border-gray-300 dark:border-stone-600">
-        <div
-          x-ref="title"
-          class="github-star-card__title text-xs space-y-2 truncate"
-          style={{
-            "animation-delay": `${animationDelay}s`,
-            "animation-duration": `${animationDuration}s`,
-          }}
-          title={star.description}
-        >
-          <div class="block">
-            {star.stargazers_count > 0 && (
-              <span>★ {star.stargazers_count.toLocaleString()}</span>
-            )}
-            {star.language && (
-              <>
-                <span>·</span>
-                <span>{star.language}</span>
-              </>
-            )}
-            {isAnniversary && (
-              <>
-                <span>·</span>
-                <span>🎂 {pluralise(yearsOld, "year")} old this month</span>
-              </>
-            )}
-            {isNew && (
-              <>
-                <span>·</span>
-                <picture>
-                  <source
-                    srcset="https://blob.gifcities.org/gifcities/6NFRXRAUIROWRTRZ5BINOLPSBRDPTK6E.gif"
-                    media="(prefers-reduced-motion: no-preference)"
-                  />
-                  <img class="inline h-3.5" src="new.webp" alt="New" />
-                </picture>
-              </>
-            )}
-          </div>
-          <span class="block truncate">{star.description}</span>
+  {hasSensibleDescription && (
+    <div class="p-4 border-t border-gray-300 dark:border-stone-600">
+      <div
+        x-ref="title"
+        class="github-star-card__title text-xs space-y-2 truncate"
+        style={{
+          "animation-delay": `${animationDelay}s`,
+          "animation-duration": `${animationDuration}s`,
+        }}
+        title={star.description}
+      >
+        <div class="block">
+          {star.stargazers_count > 0 && (
+            <span>★ {star.stargazers_count.toLocaleString()}</span>
+          )}
+          {star.language && (
+            <>
+              <span>·</span>
+              <span>{star.language}</span>
+            </>
+          )}
+          {isAnniversary && (
+            <>
+              <span>·</span>
+              <span>🎂 {pluralise(yearsOld, "year")} old this month</span>
+            </>
+          )}
+          {isNew && (
+            <>
+              <span>·</span>
+              <picture>
+                <source
+                  srcset="https://blob.gifcities.org/gifcities/6NFRXRAUIROWRTRZ5BINOLPSBRDPTK6E.gif"
+                  media="(prefers-reduced-motion: no-preference)"
+                />
+                <img class="inline h-3.5" src="new.webp" alt="New" />
+              </picture>
+            </>
+          )}
         </div>
+        <span class="block truncate">{star.description}</span>
       </div>
-    )
-  }
+    </div>
+  )}
 </li>
 
 <style is:global>

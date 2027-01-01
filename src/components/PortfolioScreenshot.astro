@@ -48,24 +48,21 @@ const baseImgClass = clsx(
   <div
     class="work-card__image-bg col-start-1 row-start-1 -rotate-3 transform rounded-xs shadow-paper texture-crumple"
     style={color ? `--brand-colour: ${color}` : ""}
-  >
-  </div>
-  {
-    href ? (
-      <a
-        class="relative col-start-1 row-start-1 block"
-        href={href}
-        aria-label={ariaLabel}
-      >
-        <img {...imgAttrs} class={baseImgClass} />
-      </a>
-    ) : (
-      <img
-        {...imgAttrs}
-        class={clsx(baseImgClass, "relative col-start-1 row-start-1")}
-      />
-    )
-  }
+  ></div>
+  {href ? (
+    <a
+      class="relative col-start-1 row-start-1 block"
+      href={href}
+      aria-label={ariaLabel}
+    >
+      <img {...imgAttrs} class={baseImgClass} />
+    </a>
+  ) : (
+    <img
+      {...imgAttrs}
+      class={clsx(baseImgClass, "relative col-start-1 row-start-1")}
+    />
+  )}
   <GrungeOverlay
     subtle
     class="relative col-start-1 row-start-1 rounded-xs object-cover"

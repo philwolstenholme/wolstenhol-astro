@@ -22,12 +22,10 @@ const items = placesCollection.map((entry) => ({
     </p>
   </Lede>
   <HorizontalScroller label="Places" theme="instagram" class="mt-8">
-    {
-      items.map((item) => (
-        <li class="shrink-0 flex snap-center grow-0 max-w-[min(365px,100vw-2.5rem)]">
-          <PlacesCard item={item} />
-        </li>
-      ))
-    }
+    {items.map((item) => (
+      <li class="shrink-0 flex snap-center grow-0 max-w-[min(365px,100vw-2.5rem)]">
+        <PlacesCard item={item} />
+      </li>
+    ))}
   </HorizontalScroller>
 </Section>
