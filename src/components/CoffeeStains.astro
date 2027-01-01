@@ -1,17 +1,21 @@
 ---
+import clsx from "clsx";
+
 // Coffee rings left on the page behind the content. Used sparingly: one near
 // the top of every page and another a long way down, which only the homepage
-// and other long pages reach. Both hang off the edge, out of the way of most text. They
-// share one scan, so it's only downloaded once. The first can be in the initial
-// viewport, so it loads eagerly. In dark mode they're inverted to show up, then
-// hue-rotated from blue back to brown.
+// and other long pages reach. Both hang off the edge, out of the way of most
+// text. They share one scan, so it's only downloaded once. In dark mode they're
+// inverted to show up, then hue-rotated from blue back to brown.
 //
 // The z-index goes on each image rather than the wrapper, which would isolate
 // them from the page texture that they need to blend with.
-const stains = [
-  { class: "top-100 -right-72 opacity-45 xl:-right-44" },
-  { class: "top-1340 -left-72 rotate-200 opacity-40" },
+const stainClasses = [
+  "top-100 -right-72 opacity-45 xl:-right-44",
+  "top-1340 -left-72 rotate-200 opacity-40",
 ];
+
+const stainUrl = (width: number) =>
+  `/proxy/cloudinary/image/upload/c_scale,f_auto,q_40,w_${width}/v1614122419/one-offs/cup-coffee-stain-2.jpg`;
 ---
 
 <div
@@ -19,26 +23,20 @@ const stains = [
   aria-hidden="true"
 >
   {
-    stains.map((stain, index) => {
-      const isFirst = index === 0;
-      return (
-        <img
-          class:list={[
-            "absolute -z-1 h-auto max-w-none mix-blend-multiply slow-connection:hidden dark:opacity-15 dark:mix-blend-screen dark:hue-rotate-180 dark:invert",
-            stain.class,
-          ]}
-          loading={isFirst ? "eager" : "lazy"}
-          fetchpriority={isFirst ? "high" : undefined}
-          decoding={isFirst ? undefined : "async"}
-          alt=""
-          width="500"
-          height="451"
-          srcset="
-            /proxy/cloudinary/image/upload/c_scale,f_auto,q_40,w_500/v1614122419/one-offs/cup-coffee-stain-2.jpg  1x,
-            /proxy/cloudinary/image/upload/c_scale,f_auto,q_40,w_1000/v1614122419/one-offs/cup-coffee-stain-2.jpg 2x
-          "
-        />
-      );
-    })
+    stainClasses.map((stainClass) => (
+      <img
+        class={clsx(
+          "absolute -z-1 h-auto max-w-none mix-blend-multiply slow-connection:hidden dark:opacity-15 dark:mix-blend-screen dark:hue-rotate-180 dark:invert",
+          stainClass,
+        )}
+        loading="lazy"
+        decoding="async"
+        alt=""
+        width="500"
+        height="451"
+        src={stainUrl(500)}
+        srcset={`${stainUrl(1000)} 2x`}
+      />
+    ))
   }
 </div>
