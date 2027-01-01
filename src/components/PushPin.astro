@@ -1,0 +1,22 @@
+---
+// A plastic push pin seen from above, lit from the top left like the paper
+// shadows. Purely decorative: position it with `class` inside a relative
+// parent that doesn't clip its overflow.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  class:list={[
+    "pointer-events-none absolute z-10 block size-5 rounded-full bg-radial-[at_35%_30%] from-yellow-200 via-yellow-400 to-yellow-700 shadow-[3px_5px_4px_rgb(0_0_0/0.45)]",
+    className,
+  ]}
+>
+  <span
+    class="absolute top-0.5 left-0.5 size-3 rounded-full bg-radial-[at_30%_25%] from-white via-yellow-300 via-35% to-yellow-600 shadow-[1px_2px_2px_rgb(0_0_0/0.45)]"
+  ></span>
+</span>
