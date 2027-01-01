@@ -1,0 +1,19 @@
+---
+import { getRandomTilt } from "../helpers/getRandomTilt";
+
+// A single staple. Purely decorative: position it with `class` inside a
+// relative parent.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  class:list={[
+    "pointer-events-none absolute block h-0.75 w-6 rounded-[1px] bg-linear-to-b from-white via-zinc-400 to-zinc-600 shadow-[1px_2px_1px_rgb(0_0_0/0.4)]",
+    className,
+  ]}
+  style={`rotate: calc(-28deg + ${getRandomTilt(9)})`}></span>
