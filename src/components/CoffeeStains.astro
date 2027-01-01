@@ -1,21 +1,16 @@
 ---
-// Coffee rings left on the page behind the content. Every stain is the same
-// scan, so it's only downloaded once; turning, resizing and fading each one
-// stops them looking like copies. Only the first is in the initial viewport,
-// so it loads eagerly. Short pages simply crop off the later ones. In dark
-// mode they're inverted to show up, then hue-rotated from blue back to brown.
+// Coffee rings left on the page behind the content. Used sparingly: one near
+// the top of every page and another a long way down, which only the homepage
+// and other long pages reach. Both hang off the edge, out of the way of most text. They
+// share one scan, so it's only downloaded once. The first can be in the initial
+// viewport, so it loads eagerly. In dark mode they're inverted to show up, then
+// hue-rotated from blue back to brown.
 //
 // The z-index goes on each image rather than the wrapper, which would isolate
 // them from the page texture that they need to blend with.
 const stains = [
-  { class: "top-100 -right-64 opacity-70 md:-right-40 xl:right-[4vw]" },
-  { class: "top-300 -left-64 -rotate-30 opacity-55" },
-  { class: "top-580 -right-72 w-150 rotate-60 opacity-60" },
-  { class: "top-780 -left-48 w-88 rotate-135 opacity-80" },
-  { class: "top-1040 -right-52 w-110 -rotate-100 opacity-60" },
-  { class: "top-1340 -left-72 w-150 rotate-200 opacity-50" },
-  { class: "top-1660 -right-40 w-88 rotate-20 opacity-80" },
-  { class: "top-1800 -left-40 w-110 rotate-80 opacity-60" },
+  { class: "top-100 -right-72 opacity-45 xl:-right-44" },
+  { class: "top-1340 -left-72 rotate-200 opacity-40" },
 ];
 ---
 
@@ -29,7 +24,7 @@ const stains = [
       return (
         <img
           class:list={[
-            "absolute -z-1 h-auto max-w-none mix-blend-multiply slow-connection:hidden dark:opacity-20 dark:mix-blend-screen dark:hue-rotate-180 dark:invert",
+            "absolute -z-1 h-auto max-w-none mix-blend-multiply slow-connection:hidden dark:opacity-15 dark:mix-blend-screen dark:hue-rotate-180 dark:invert",
             stain.class,
           ]}
           loading={isFirst ? "eager" : "lazy"}
