@@ -23,19 +23,22 @@ export const prerender = true;
       is:inline
       src="/proxy/jsdelivr/npm/wretch@2.3.1/dist/bundle/wretch.min.js"
       integrity="sha256-42xWqbeV0DPZSNBzJC7XoUzoSFOgn+mle1wxf369hT8="
-      crossorigin="anonymous"></script>
+      crossorigin="anonymous"
+    ></script>
 
     <script
       is:inline
       type="text/javascript"
-      src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+      src="https://identity.netlify.com/v1/netlify-identity-widget.js"
+    ></script>
 
     <script
       is:inline
       defer
       src="/proxy/jsdelivr/npm/alpinejs@3.9.5/dist/cdn.min.js"
       integrity="sha256-lwKcAFvw4QunRY7rShq1JG1oGB/VcFMzOuCwEFzt5Ew="
-      crossorigin="anonymous"></script>
+      crossorigin="anonymous"
+    ></script>
 
     <style>
       a {
@@ -93,13 +96,12 @@ export const prerender = true;
       <p>
         Hi! I use this form to submit links to an Airtable which then appear in
         the 'Reading list' part of my website. This idea is based on
-        <a
-          href="https://timkadlec.com/remembers/2018-02-06-saving-links-to-my-site-with-a-bookmarklet/"
-          >this</a
-        >
-        <a href="https://www.aaron-gustafson.com/notebook/my-own-personal-pwa/"
-          >kind</a
-        >
+        <a href="https://timkadlec.com/remembers/2018-02-06-saving-links-to-my-site-with-a-bookmarklet/">
+          this
+        </a>
+        <a href="https://www.aaron-gustafson.com/notebook/my-own-personal-pwa/">
+          kind
+        </a>
         of <a href="https://mxb.dev/blog/indieweb-link-sharing/">thing</a>.
         You'll need to login as me to be able to do anything when you submit the
         form.
@@ -164,10 +166,13 @@ export const prerender = true;
             x-on:keyup="commentaryCharacterCount = $refs.commentary.value.length"
             id="commentary"
             name="commentary"
-            rows="5"></textarea>
+            rows="5"
+          ></textarea>
         </label>
 
-        <button type="submit" x-bind:disabled="!currentUser">Submit</button>
+        <button type="submit" x-bind:disabled="!currentUser">
+          Submit
+        </button>
       </form>
 
       <script is:inline type="text/javascript">

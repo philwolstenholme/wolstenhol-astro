@@ -27,18 +27,14 @@ const onClickHandler = isLeft ? "scrollLeft()" : "scrollRight()";
   x-on:click={onClickHandler}
 >
   <span class="sr-only">{isLeft ? "Back" : "Forward"}</span>
-  <span
-    class="shadow-hard aspect-square rounded-full bg-white/40 p-0.75 backdrop-blur-xs"
-  >
+  <span class="shadow-hard aspect-square rounded-full bg-white/40 p-0.75 backdrop-blur-xs">
     <span
       class:list={[
         "bg-paper-grunge p-2 rounded-full grid place-content-center aspect-square",
         !isLeft && "rotate-180",
       ]}
     >
-      <CurvyArrow
-        class="group-hocus:-rotate-6 block h-auto w-8 -rotate-3 transform-gpu"
-      />
+      <CurvyArrow class="group-hocus:-rotate-6 block h-auto w-8 -rotate-3 transform-gpu" />
     </span>
   </span>
 </button>

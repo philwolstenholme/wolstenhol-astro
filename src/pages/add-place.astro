@@ -18,14 +18,16 @@ export const prerender = true;
     <script
       is:inline
       type="text/javascript"
-      src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+      src="https://identity.netlify.com/v1/netlify-identity-widget.js"
+    ></script>
 
     <script
       is:inline
       defer
       src="/proxy/jsdelivr/npm/alpinejs@3.9.5/dist/cdn.min.js"
       integrity="sha256-lwKcAFvw4QunRY7rShq1JG1oGB/VcFMzOuCwEFzt5Ew="
-      crossorigin="anonymous"></script>
+      crossorigin="anonymous"
+    ></script>
 
     <style>
       :root {
@@ -389,7 +391,9 @@ export const prerender = true;
         <p class="sub">
           Log in to search Google Maps and save places to Airtable.
         </p>
-        <button class="primary" @click="login()">Log in</button>
+        <button class="primary" @click="login()">
+          Log in
+        </button>
       </div>
 
       <!-- Logged in -->
@@ -398,7 +402,9 @@ export const prerender = true;
           <div>
             <h1>Add a place</h1>
           </div>
-          <button class="link" @click="logout()">Log out</button>
+          <button class="link" @click="logout()">
+            Log out
+          </button>
         </div>
 
         <div class="tabs">
@@ -442,31 +448,42 @@ export const prerender = true;
             @click="searchNearby()"
             :disabled="loading || locating"
           >
-            <span x-show="locating" style="display: none">Locating…</span>
+            <span x-show="locating" style="display: none">
+              Locating…
+            </span>
             <span
               x-show="!locating"
-              x-text="loading ? 'Searching…' : 'Find places near me'"></span>
+              x-text="loading ? 'Searching…' : 'Find places near me'"
+            ></span>
           </button>
         </div>
 
-        <p class="status" x-show="loading" style="display: none">Searching…</p>
-        <p class="error" x-show="error" x-text="error" style="display: none">
+        <p class="status" x-show="loading" style="display: none">
+          Searching…
         </p>
+        <p
+          class="error"
+          x-show="error"
+          x-text="error"
+          style="display: none"
+        ></p>
         <p
           class="saved"
           x-show="saved"
           x-text="`Saved “${saved}” to Airtable ✓`"
           style="display: none"
-        >
-        </p>
+        ></p>
 
         <ul class="results" x-show="results.length" style="display: none">
           <template x-for="place in results" :key="place.id">
             <li class="result">
               <div class="info">
                 <h2 x-text="place.name"></h2>
-                <p class="cat" x-show="place.category" x-text="place.category">
-                </p>
+                <p
+                  class="cat"
+                  x-show="place.category"
+                  x-text="place.category"
+                ></p>
                 <p class="addr" x-text="place.address"></p>
               </div>
               <button @click="select(place)">Add</button>
@@ -489,8 +506,7 @@ export const prerender = true;
               <p
                 class="place-addr"
                 x-text="[selected.address, selected.city].filter(Boolean).join(' · ')"
-              >
-              </p>
+              ></p>
               <label>
                 Tip / note (optional)
                 <textarea
@@ -500,14 +516,15 @@ export const prerender = true;
                 ></textarea>
               </label>
               <div class="actions">
-                <button class="secondary" @click="cancel()">Cancel</button>
+                <button class="secondary" @click="cancel()">
+                  Cancel
+                </button>
                 <button
                   class="primary"
                   @click="submit()"
                   :disabled="submitting"
                 >
-                  <span x-text="submitting ? 'Saving…' : 'Save to Airtable'"
-                  ></span>
+                  <span x-text="submitting ? 'Saving…' : 'Save to Airtable'"></span>
                 </button>
               </div>
             </div>

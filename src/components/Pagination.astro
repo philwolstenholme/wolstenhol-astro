@@ -32,30 +32,26 @@ const currentUrl = pageUrl ?? new URL(Astro.request.url);
 ---
 
 <div class="flex justify-center mt-4 gap-4">
-  {
-    hasPrev && (
-      <PaginationButton
-        direction="prev"
-        index={prevIndex}
-        url={prevUrl}
-        currentUrl={currentUrl}
-        searchParam={searchParam}
-        htmxPartialPath={htmxPartialPath}
-        itemsPerPage={itemsPerPage}
-      />
-    )
-  }
-  {
-    hasNext && (
-      <PaginationButton
-        direction="next"
-        index={nextIndex}
-        url={nextUrl}
-        currentUrl={currentUrl}
-        searchParam={searchParam}
-        htmxPartialPath={htmxPartialPath}
-        itemsPerPage={itemsPerPage}
-      />
-    )
-  }
+  {hasPrev && (
+    <PaginationButton
+      direction="prev"
+      index={prevIndex}
+      url={prevUrl}
+      currentUrl={currentUrl}
+      searchParam={searchParam}
+      htmxPartialPath={htmxPartialPath}
+      itemsPerPage={itemsPerPage}
+    />
+  )}
+  {hasNext && (
+    <PaginationButton
+      direction="next"
+      index={nextIndex}
+      url={nextUrl}
+      currentUrl={currentUrl}
+      searchParam={searchParam}
+      htmxPartialPath={htmxPartialPath}
+      itemsPerPage={itemsPerPage}
+    />
+  )}
 </div>

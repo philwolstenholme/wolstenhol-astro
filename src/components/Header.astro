@@ -52,45 +52,36 @@ const navLinks: NavLink[] = [
       aria-label="Page sections"
     >
       <h2 class="sr-only">In-page navigation</h2>
-      <div
-        class="header-nav--indicator pointer-events-none shrink-0 bg-binding-dark header-nav--indicator__left sticky left-0 top-0 bottom-0"
-      >
-      </div>
+      <div class="header-nav--indicator pointer-events-none shrink-0 bg-binding-dark header-nav--indicator__left sticky left-0 top-0 bottom-0"></div>
       <ul
         role="list"
         class="header-nav__list flex items-center space-x-3"
         x-ref="list"
       >
-        {
-          navLinks.map((link, i) => {
-            const isPageLink = !link.href.includes("#");
-            const prevIsAnchorLink =
-              i > 0 && navLinks[i - 1].href.includes("#");
-            return (
-              <>
-                {isPageLink && prevIsAnchorLink && (
-                  <li aria-hidden="true" class="select-none text-white/40">
-                    •
-                  </li>
-                )}
-                <li class="shrink-0">
-                  <a
-                    href={link.href}
-                    class="font-bold font-serif underline hocus:text-yellow-300"
-                    x-bind:class="{ 'text-yellow-300': isActive($el) }"
-                  >
-                    {link.label}
-                  </a>
+        {navLinks.map((link, i) => {
+          const isPageLink = !link.href.includes("#");
+          const prevIsAnchorLink = i > 0 && navLinks[i - 1].href.includes("#");
+          return (
+            <>
+              {isPageLink && prevIsAnchorLink && (
+                <li aria-hidden="true" class="select-none text-white/40">
+                  •
                 </li>
-              </>
-            );
-          })
-        }
+              )}
+              <li class="shrink-0">
+                <a
+                  href={link.href}
+                  class="font-bold font-serif underline hocus:text-yellow-300"
+                  x-bind:class="{ 'text-yellow-300': isActive($el) }"
+                >
+                  {link.label}
+                </a>
+              </li>
+            </>
+          );
+        })}
       </ul>
-      <div
-        class="header-nav--indicator pointer-events-none shrink-0 bg-binding-dark header-nav--indicator__right sticky right-0 top-0 bottom-0"
-      >
-      </div>
+      <div class="header-nav--indicator pointer-events-none shrink-0 bg-binding-dark header-nav--indicator__right sticky right-0 top-0 bottom-0"></div>
     </nav>
     <script is:inline>
       // Restores the nav's horizontal scroll position before first paint so
@@ -144,6 +135,5 @@ const navLinks: NavLink[] = [
   <div
     class="sm:-mx-2 col-[full] bg-binding-dark h-3 shadow-paper"
     style="transform: skewY(-0.3deg)"
-  >
-  </div>
+  ></div>
 </header>

@@ -49,22 +49,20 @@ const controlAttrs = {
     class="font-bold lg:w-28 lg:pt-4 lg:text-right"
     x-bind:class={`{ 'text-red-800 dark:text-red-400': ${hasError} }`}
   >
-    {label}:<sup class="text-red-800 dark:text-red-400"
-      ><span aria-hidden="true">*</span><span class="sr-only"
-        >(this field is required)</span
-      ></sup
-    >
+    {label}:
+    <sup class="text-red-800 dark:text-red-400">
+      <span aria-hidden="true">*</span>
+      <span class="sr-only">(this field is required)</span>
+    </sup>
   </label>
   <br class="hidden" />
-  {
-    type === "textarea" ? (
-      <textarea
-        {...controlAttrs}
-        rows="6"
-        class={clsx("min-h-24", controlClass)}
-      />
-    ) : (
-      <input type={type} {...controlAttrs} class={controlClass} />
-    )
-  }
+  {type === "textarea" ? (
+    <textarea
+      {...controlAttrs}
+      rows="6"
+      class={clsx("min-h-24", controlClass)}
+    />
+  ) : (
+    <input type={type} {...controlAttrs} class={controlClass} />
+  )}
 </p>

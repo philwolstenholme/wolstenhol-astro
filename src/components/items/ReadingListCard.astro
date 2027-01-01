@@ -27,20 +27,18 @@ try {
     href={article.url}
     class="group isolate flex min-w-0 flex-1 items-baseline space-x-3 bg-oc-yellow-2 bg-post-it px-4 pt-6 pb-5 transition-colors duration-75 group-focus-within/note:bg-oc-yellow-3 group-hover/note:bg-oc-yellow-3"
   >
-    {
-      faviconUrl && (
-        <img
-          src={faviconUrl}
-          srcset={favicon2xUrl ? `${favicon2xUrl} 2x` : undefined}
-          alt=""
-          width="16"
-          height="16"
-          loading="lazy"
-          fetchpriority="low"
-          class="size-4 shrink-0 translate-y-0.5 overflow-clip rounded mix-blend-multiply"
-        />
-      )
-    }
+    {faviconUrl && (
+      <img
+        src={faviconUrl}
+        srcset={favicon2xUrl ? `${favicon2xUrl} 2x` : undefined}
+        alt=""
+        width="16"
+        height="16"
+        loading="lazy"
+        fetchpriority="low"
+        class="size-4 shrink-0 translate-y-0.5 overflow-clip rounded mix-blend-multiply"
+      />
+    )}
     <div class="isolate min-w-0">
       <h3 class="font-bold leading-tight group-hocus:underline">
         {article.title}

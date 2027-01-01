@@ -22,21 +22,19 @@ const stainUrl = (width: number) =>
   class="pointer-events-none absolute inset-0 overflow-hidden"
   aria-hidden="true"
 >
-  {
-    stainClasses.map((stainClass) => (
-      <img
-        class={clsx(
-          "absolute -z-1 h-auto max-w-none mix-blend-multiply slow-connection:hidden dark:opacity-15 dark:mix-blend-screen dark:hue-rotate-180 dark:invert",
-          stainClass,
-        )}
-        loading="lazy"
-        decoding="async"
-        alt=""
-        width="500"
-        height="451"
-        src={stainUrl(500)}
-        srcset={`${stainUrl(1000)} 2x`}
-      />
-    ))
-  }
+  {stainClasses.map((stainClass) => (
+    <img
+      class={clsx(
+        "absolute -z-1 h-auto max-w-none mix-blend-multiply slow-connection:hidden dark:opacity-15 dark:mix-blend-screen dark:hue-rotate-180 dark:invert",
+        stainClass,
+      )}
+      loading="lazy"
+      decoding="async"
+      alt=""
+      width="500"
+      height="451"
+      src={stainUrl(500)}
+      srcset={`${stainUrl(1000)} 2x`}
+    />
+  ))}
 </div>

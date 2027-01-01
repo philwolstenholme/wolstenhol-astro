@@ -7,4 +7,6 @@ interface Props {
 const { class: className = "", href, ...rest } = Astro.props;
 ---
 
-<a href={href} class:list={["underline", className]} {...rest}><slot /></a>
+<a href={href} class:list={["underline", className]} {...rest}>
+  <slot />
+</a>

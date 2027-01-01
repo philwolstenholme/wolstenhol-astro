@@ -22,57 +22,55 @@ const containerClass = hasHref
 const Tag = (hasHref ? "a" : "div") as "a" | "div";
 ---
 
-{
-  isThumbnail ? (
-    <div class={outerClass}>
-      <Tag href={hasHref ? item.href : undefined} class={containerClass}>
-        <h3 class="sr-only">{item.talkTitle}</h3>
-        <img
-          src={item.imageSrc}
-          alt={item.imageAlt || ""}
-          width="272"
-          height="153"
-          loading="lazy"
-          decoding="async"
-          crossorigin="anonymous"
-          class={imgClass}
-        />
-        <div class="z-1 flex h-full flex-col justify-end bg-gradient-to-t from-black p-4 font-serif text-xs uppercase text-white">
-          <dl
-            class={clsx(
-              "flex flex-col justify-end",
-              hasHref &&
-                "transition-transform group-hocus:-translate-y-1 group-hocus:transform-gpu",
-            )}
-          >
-            <dt class="sr-only">Event</dt>
-            <dd class="font-bold">{item.eventName}</dd>
-            <dt class="sr-only">Talk</dt>
-            <dd>{item.talkTitle}</dd>
-          </dl>
-        </div>
-      </Tag>
-    </div>
-  ) : (
-    <div class={outerClass}>
-      <figure class="stack grid-cols-[1fr] bg-purple-700 text-white contain-content relative grid h-full">
-        <GrungeOverlay class="absolute inset-0 block" />
-        <div class="absolute inset-0 texture-crumple" />
-        <div class="isolate flex flex-col justify-center space-y-3 p-4 text-center">
-          <blockquote class="isolate mx-auto max-w-md font-serif text-xl font-bold leading-tight">
-            <h3>{item.quote}</h3>
-          </blockquote>
-          <figcaption class="isolate mx-9 text-xs uppercase">
-            {item.href ? (
-              <a href={item.href} class="hocus:underline">
-                {item.attribution}
-              </a>
-            ) : (
-              item.attribution
-            )}
-          </figcaption>
-        </div>
-      </figure>
-    </div>
-  )
-}
+{isThumbnail ? (
+  <div class={outerClass}>
+    <Tag href={hasHref ? item.href : undefined} class={containerClass}>
+      <h3 class="sr-only">{item.talkTitle}</h3>
+      <img
+        src={item.imageSrc}
+        alt={item.imageAlt || ""}
+        width="272"
+        height="153"
+        loading="lazy"
+        decoding="async"
+        crossorigin="anonymous"
+        class={imgClass}
+      />
+      <div class="z-1 flex h-full flex-col justify-end bg-gradient-to-t from-black p-4 font-serif text-xs uppercase text-white">
+        <dl
+          class={clsx(
+            "flex flex-col justify-end",
+            hasHref &&
+              "transition-transform group-hocus:-translate-y-1 group-hocus:transform-gpu",
+          )}
+        >
+          <dt class="sr-only">Event</dt>
+          <dd class="font-bold">{item.eventName}</dd>
+          <dt class="sr-only">Talk</dt>
+          <dd>{item.talkTitle}</dd>
+        </dl>
+      </div>
+    </Tag>
+  </div>
+) : (
+  <div class={outerClass}>
+    <figure class="stack grid-cols-[1fr] bg-purple-700 text-white contain-content relative grid h-full">
+      <GrungeOverlay class="absolute inset-0 block" />
+      <div class="absolute inset-0 texture-crumple" />
+      <div class="isolate flex flex-col justify-center space-y-3 p-4 text-center">
+        <blockquote class="isolate mx-auto max-w-md font-serif text-xl font-bold leading-tight">
+          <h3>{item.quote}</h3>
+        </blockquote>
+        <figcaption class="isolate mx-9 text-xs uppercase">
+          {item.href ? (
+            <a href={item.href} class="hocus:underline">
+              {item.attribution}
+            </a>
+          ) : (
+            item.attribution
+          )}
+        </figcaption>
+      </div>
+    </figure>
+  </div>
+)}

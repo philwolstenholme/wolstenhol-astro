@@ -27,9 +27,9 @@ const noteRotation = getRandomTilt(1);
         <PageHeader title="404" size="large">
           <p>
             Well, this is awkward. I've looked behind the coffee stains and
-            under the masking tape, but{" "}
-            <mark>this page isn't here</mark>. Maybe it never was, maybe I moved
-            it, or maybe a URL got smudged somewhere along the way.
+            under the masking tape, but <mark>this page isn't here</mark>. Maybe
+            it never was, maybe I moved it, or maybe a URL got smudged somewhere
+            along the way.
           </p>
         </PageHeader>
 
@@ -41,25 +41,26 @@ const noteRotation = getRandomTilt(1);
             Pages that definitely do exist
           </h2>
           <ul role="list" class="mt-4 space-y-2 font-serif text-lg">
-            {
-              suggestions.map((suggestion) => (
-                <li class="flex items-center gap-2">
-                  <CurvyArrow class="inline-block h-2.5 shrink-0 rotate-180 text-black" />
-                  <a href={suggestion.href} class="underline hocus:text-black">
-                    {suggestion.label}
-                  </a>
-                </li>
-              ))
-            }
+            {suggestions.map((suggestion) => (
+              <li class="flex items-center gap-2">
+                <CurvyArrow class="inline-block h-2.5 shrink-0 rotate-180 text-black" />
+                <a href={suggestion.href} class="underline hocus:text-black">
+                  {suggestion.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
 
         <p class="mt-10 text-sm">
-          Convinced this page should exist? <a
+          Convinced this page should exist?{" "}
+          <a
             href="/contact"
             class="underline hocus:text-yellow-600 dark:hocus:text-yellow-300"
-            >Let me know</a
-          > and I'll go looking for it properly.
+          >
+            Let me know
+          </a>{" "}
+          and I'll go looking for it properly.
         </p>
       </article>
     </Content>

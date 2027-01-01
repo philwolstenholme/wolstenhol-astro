@@ -56,31 +56,29 @@ const htmxAttrs = staticMode
     };
 ---
 
-{
-  data && data.length > 0 ? (
-    <div {...htmxAttrs}>
-      <div id={`paginated-grid-${searchParam}`}>
-        <ul class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(330px,1fr))]">
-          {data.map((item: any) => (
-            <Item key={item.id} item={item} />
-          ))}
-        </ul>
-        <Pagination
-          anchor={anchor}
-          hasPrev={hasPrev}
-          hasNext={hasNext}
-          prevIndex={prevIndex}
-          nextIndex={nextIndex}
-          searchParam={searchParam}
-          htmxPartialPath={htmxPartialPath}
-          pageUrl={pageUrl}
-          itemsPerPage={itemsPerPage}
-          prevUrl={prevUrl}
-          nextUrl={nextUrl}
-        />
-      </div>
+{data && data.length > 0 ? (
+  <div {...htmxAttrs}>
+    <div id={`paginated-grid-${searchParam}`}>
+      <ul class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(330px,1fr))]">
+        {data.map((item: any) => (
+          <Item key={item.id} item={item} />
+        ))}
+      </ul>
+      <Pagination
+        anchor={anchor}
+        hasPrev={hasPrev}
+        hasNext={hasNext}
+        prevIndex={prevIndex}
+        nextIndex={nextIndex}
+        searchParam={searchParam}
+        htmxPartialPath={htmxPartialPath}
+        pageUrl={pageUrl}
+        itemsPerPage={itemsPerPage}
+        prevUrl={prevUrl}
+        nextUrl={nextUrl}
+      />
     </div>
-  ) : (
-    <slot name="empty" />
-  )
-}
+  </div>
+) : (
+  <slot name="empty" />
+)}

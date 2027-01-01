@@ -30,12 +30,10 @@ const posts = sortBy(collection, [(entry) => entry.data.takenAt]).reverse();
     theme="instagram"
     scrollFull={true}
   >
-    {
-      posts.map((entry) => (
-        <li class="snap-center shrink-0 w-91.25 grow-0">
-          <InstagramCard post={entry.data} />
-        </li>
-      ))
-    }
+    {posts.map((entry) => (
+      <li class="snap-center shrink-0 w-91.25 grow-0">
+        <InstagramCard post={entry.data} />
+      </li>
+    ))}
   </HorizontalScroller>
 </Section>

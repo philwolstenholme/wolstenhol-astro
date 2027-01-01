@@ -16,9 +16,7 @@ const formattedDate = dateStr
   : "";
 ---
 
-<li
-  class="expand-clickable-area row-span-2 gap-0 grid grid-rows-subgrid shadow-hard border border-medium-dark rounded"
->
+<li class="expand-clickable-area row-span-2 gap-0 grid grid-rows-subgrid shadow-hard border border-medium-dark rounded">
   <a
     href={post.canonical_url}
     class="row-span-1 text-white bg-medium rounded-t font-bold font-serif transition-colors hocus:bg-medium-dark"
@@ -35,28 +33,22 @@ const formattedDate = dateStr
         <span>·</span>
         {post.reading_time_minutes} min read
       </span>
-      {
-        post.public_reactions_count > 0 && (
-          <>
-            <span>·</span>
-            <span>{post.public_reactions_count} reactions</span>
-          </>
-        )
-      }
-      {
-        post.comments_count > 0 && (
-          <>
-            <span>·</span>
-            <span>{post.comments_count} comments</span>
-          </>
-        )
-      }
+      {post.public_reactions_count > 0 && (
+        <>
+          <span>·</span>
+          <span>{post.public_reactions_count} reactions</span>
+        </>
+      )}
+      {post.comments_count > 0 && (
+        <>
+          <span>·</span>
+          <span>{post.comments_count} comments</span>
+        </>
+      )}
     </div>
     <p class="text-sm line-clamp-3">
-      {
-        post.body_markdown &&
-          markdownToTxt(post.body_markdown).substring(0, 300) + "..."
-      }
+      {post.body_markdown &&
+        markdownToTxt(post.body_markdown).substring(0, 300) + "..."}
     </p>
   </div>
 </li>

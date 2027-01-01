@@ -22,14 +22,12 @@ const classes = clsx(
 );
 ---
 
-{
-  href ? (
-    <a href={href} class={classes} {...rest}>
-      <slot />
-    </a>
-  ) : (
-    <button type="button" class={classes} {...rest}>
-      <slot />
-    </button>
-  )
-}
+{href ? (
+  <a href={href} class={classes} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type="button" class={classes} {...rest}>
+    <slot />
+  </button>
+)}

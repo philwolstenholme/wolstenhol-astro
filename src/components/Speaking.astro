@@ -31,23 +31,21 @@ const items = sortSpeaking(collection);
     label="Public speaking that I've done"
     theme="speaking"
   >
-    {
-      items.map((item) => (
-        <li
-          class="relative flex shrink-0 grow-0 snap-center"
-          style={{ "--crumple": getRandomOffset(), rotate: getRandomTilt(1) }}
-        >
-          <Tape />
-          <SpeakingCard
-            item={item}
-            class={
-              item.type === "thumbnail"
-                ? "snap-start shrink-0 grow-0 w-68"
-                : "snap-start shrink-0 grow-0 w-91.25"
-            }
-          />
-        </li>
-      ))
-    }
+    {items.map((item) => (
+      <li
+        class="relative flex shrink-0 grow-0 snap-center"
+        style={{ "--crumple": getRandomOffset(), rotate: getRandomTilt(1) }}
+      >
+        <Tape />
+        <SpeakingCard
+          item={item}
+          class={
+            item.type === "thumbnail"
+              ? "snap-start shrink-0 grow-0 w-68"
+              : "snap-start shrink-0 grow-0 w-91.25"
+          }
+        />
+      </li>
+    ))}
   </HorizontalScroller>
 </Section>
