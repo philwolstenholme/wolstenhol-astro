@@ -1,0 +1,24 @@
+diff --git a/node_modules/subfont/lib/subsetFonts.js b/node_modules/subfont/lib/subsetFonts.js
+index 9db75fb..c2f1274 100644
+--- a/node_modules/subfont/lib/subsetFonts.js
++++ b/node_modules/subfont/lib/subsetFonts.js
+@@ -1267,6 +1267,7 @@ async function subsetFonts(
+       },
+       {
+         type: 'Svg',
++        isLoaded: true,
+       },
+     ],
+   });
+@@ -1817,7 +1818,10 @@ async function subsetFonts(
+ 
+   let customPropertyDefinitions; // Avoid computing this unless necessary
+   // Inject subset font name before original webfont in SVG font-family attributes
+-  const svgAssets = assetGraph.findAssets({ type: 'Svg' });
++  const svgAssets = assetGraph.findAssets({
++    type: 'Svg',
++    isLoaded: true,
++  });
+   for (const svgAsset of svgAssets) {
+     let changesMade = false;
+     for (const element of Array.from(
