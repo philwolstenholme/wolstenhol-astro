@@ -4,6 +4,8 @@ export const prerender = true;
 import ContactField from "../components/ContactField.astro";
 import Content from "../components/Content.astro";
 import PageHeader from "../components/PageHeader.astro";
+import PunchedHoles from "../components/PunchedHoles.astro";
+import Tape from "../components/Tape.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
@@ -107,9 +109,11 @@ import Layout from "../layouts/Layout.astro";
             hx-post="/contact"
             hx-trigger="pwContactSubmit"
             hx-swap="none"
-            class="max-w-3xl space-y-4 text-xl"
+            class="relative max-w-4xl space-y-4 bg-lined-paper px-5 py-12 text-xl shadow-pad [--crumple-size:960px] [--margin-x:0.6rem] [--rule-gap:2rem] sm:pr-12 sm:pl-24 sm:[--margin-x:4rem]"
             novalidate
           >
+            <Tape class="-top-3.5 left-1/2 -ml-11" />
+            <PunchedHoles class="hidden sm:flex" />
             <input type="hidden" name="form-name" value="contact" />
 
             <!-- Honeypot -->
