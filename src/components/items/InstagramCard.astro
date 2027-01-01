@@ -3,6 +3,10 @@ import type { CollectionEntry } from "astro:content";
 
 import clsx from "clsx";
 
+import { getRandomOffset } from "../../helpers/getRandomOffset";
+import { getRandomRotation } from "../../helpers/getRandomRotation";
+import { longDateFormatter } from "../../helpers/longDateFormatter";
+
 type Post = CollectionEntry<"instagram">["data"];
 
 interface Props {
@@ -15,116 +19,152 @@ const { isParty } = post;
 // Build Alpine event handler strings server-side (matches the 11ty Vue computed approach).
 const onMouseenter = post.isVideo ? "$refs.video && $refs.video.pause()" : null;
 const onMouseenterOnce = isParty ? "fireConfetti()" : null;
+// Shown like the date a compact camera would print on the photo: '24 8 31.
+const takenAt = new Date(post.takenAt * 1000);
+const cameraDate = `'${String(takenAt.getFullYear()).slice(2)} ${takenAt.getMonth() + 1} ${takenAt.getDate()}`;
+
+const rotation = getRandomRotation();
 const onMouseleave = post.isVideo ? "$refs.video && $refs.video.play()" : null;
 ---
 
-<figure
-  tabindex="0"
-  x-data="instagramCard"
-  x-load="idle"
-  class={clsx(
-    "group relative flex aspect-square select-none overflow-hidden rounded bg-linear-to-t from-black to-gray-900 shadow-hard contain-content",
-    isParty && "card-instagram--party",
-  )}
-  x-on:mouseenter={onMouseenter}
-  x-on:mouseenter.once={onMouseenterOnce}
-  x-on:mouseleave={onMouseleave}
-  x-on:focus={onMouseenter}
-  x-on:focus.once={onMouseenterOnce}
-  x-on:blur={onMouseleave}
-  data-lightbox-image={!post.isVideo ? post.cloudinaryUrl : undefined}
-  x-init={!post.isVideo ? "$root.setAttribute('role', 'button')" : undefined}
-  x-on:click.prevent={!post.isVideo
-    ? "if (useLightbox) $root.dispatchEvent(new CustomEvent('pw-lightbox-open', { bubbles: true }))"
-    : undefined}
-  x-on:keydown.enter.prevent={!post.isVideo ? "$root.click()" : undefined}
-  x-on:keydown.space={!post.isVideo ? "$root.click()" : undefined}
+{/* A lab print: white border, deeper at the bottom like a Polaroid. */}
+<div
+  class="bg-stone-50 p-3 pb-10 shadow-paper texture-crumple dark:bg-stone-300"
+  style={{ "--crumple": getRandomOffset(), rotate: rotation ?? undefined }}
 >
-  <div class="flex flex-col justify-center">
-    {
-      post.isVideo && post.videoUrl ? (
-        <video
-          x-ref="video"
-          class="inset-0 h-full w-full object-cover transition-opacity group-hocus:opacity-50"
-          poster={post.cloudinaryUrl}
-          muted
-          loop
-          autoplay
-          playsinline
-          disablepictureinpicture
-          disableRemotePlayback
-          preload="none"
-        >
-          <source src={post.videoUrl} />
-        </video>
-      ) : (
-        <img
-          src={post.cloudinaryUrl}
-          srcset={post.cloudinarySrcset}
-          alt={post.accessibilityCaption ?? ""}
-          width="365"
-          height="365"
-          sizes="365px"
-          class="card-instagram__img w-full transition-opacity group-hocus:opacity-50"
-          loading="lazy"
-          decoding="async"
-        />
-      )
-    }
-
-    <figcaption
-      class="pointer-events-none absolute bottom-0 z-1 max-h-full w-full translate-y-full transform-gpu space-y-3 bg-linear-to-t from-black p-5 text-xs font-bold text-white transition-transform group-hocus:translate-y-0"
-    >
+  <figure
+    tabindex="0"
+    x-data="instagramCard"
+    x-load="idle"
+    class={clsx(
+      "group relative flex aspect-square select-none overflow-hidden rounded-[1px] bg-linear-to-t from-black to-gray-900 contain-content",
+      isParty && "card-instagram--party",
+    )}
+    x-on:mouseenter={onMouseenter}
+    x-on:mouseenter.once={onMouseenterOnce}
+    x-on:mouseleave={onMouseleave}
+    x-on:focus={onMouseenter}
+    x-on:focus.once={onMouseenterOnce}
+    x-on:blur={onMouseleave}
+    data-lightbox-image={!post.isVideo ? post.cloudinaryUrl : undefined}
+    x-init={!post.isVideo ? "$root.setAttribute('role', 'button')" : undefined}
+    x-on:click.prevent={!post.isVideo
+      ? "if (useLightbox) $root.dispatchEvent(new CustomEvent('pw-lightbox-open', { bubbles: true }))"
+      : undefined}
+    x-on:keydown.enter.prevent={!post.isVideo ? "$root.click()" : undefined}
+    x-on:keydown.space={!post.isVideo ? "$root.click()" : undefined}
+  >
+    <div class="flex flex-col justify-center">
       {
-        (post.likeCount > 0 || post.commentCount > 0 || post.locationName) && (
-          <div class="space-y-2">
-            {(post.likeCount > 0 || post.commentCount > 0) && (
-              <p>
-                {post.likeCount > 0 && (
-                  <>
-                    <span aria-hidden="true" class="text-red-500">
-                      ♥
-                    </span>{" "}
-                    <span class="sr-only">Likes: </span>
-                    <span class="mr-2 inline-block">{post.likeCount}</span>
-                  </>
-                )}
-                {post.commentCount > 0 && (
-                  <>
-                    <span aria-hidden="true">💬</span>{" "}
-                    <span class="sr-only">Comments: </span>
-                    <span class="inline-block">{post.commentCount}</span>
-                  </>
-                )}
-              </p>
-            )}
-            {post.locationName && (
-              <p>
-                <span aria-hidden="true" class="mr-1">
-                  📍
-                </span>{" "}
-                <span class="sr-only">Tagged location: </span>
-                <span>{post.locationName}</span>
-              </p>
-            )}
-          </div>
-        )
-      }
-      {
-        post.caption && (
-          <p class="card-instagram__caption-text">{post.caption}</p>
-        )
-      }
-      {
-        isParty && (
-          <span
-            class="absolute -top-8 right-8 text-6xl sm:hidden lg:inline-block lg:text-4xl xl:text-6xl"
-            aria-hidden="true"
+        post.isVideo && post.videoUrl ? (
+          <video
+            x-ref="video"
+            class="inset-0 h-full w-full object-cover transition-opacity group-hocus:opacity-50"
+            poster={post.cloudinaryUrl}
+            muted
+            loop
+            autoplay
+            playsinline
+            disablepictureinpicture
+            disableRemotePlayback
+            preload="none"
           >
-            🥳
-          </span>
+            <source src={post.videoUrl} />
+          </video>
+        ) : (
+          <img
+            src={post.cloudinaryUrl}
+            srcset={post.cloudinarySrcset}
+            alt={post.accessibilityCaption ?? ""}
+            width="365"
+            height="365"
+            sizes="365px"
+            class="card-instagram__img w-full transition-opacity group-hocus:opacity-50"
+            loading="lazy"
+            decoding="async"
+          />
         )
       }
-    </figcaption>
-  </div>
-</figure>
+
+      <time
+        datetime={takenAt.toISOString()}
+        class={clsx(
+          "pointer-events-none absolute bottom-3 font-mono text-lg font-bold camera-date transition-opacity group-hocus:opacity-0",
+          // The 🥳 on party photos already has the right-hand corner.
+          isParty ? "left-4" : "right-4",
+        )}
+      >
+        <span class="sr-only">{longDateFormatter.format(takenAt)}</span>
+        <span aria-hidden="true">{cameraDate}</span>
+      </time>
+
+      <figcaption
+        class="pointer-events-none absolute bottom-0 z-1 max-h-full w-full translate-y-full transform-gpu space-y-3 bg-linear-to-t from-black p-5 text-xs font-bold text-white transition-transform group-hocus:translate-y-0"
+      >
+        {
+          (post.likeCount > 0 ||
+            post.commentCount > 0 ||
+            post.locationName) && (
+            <div class="space-y-2">
+              {(post.likeCount > 0 || post.commentCount > 0) && (
+                <p>
+                  {post.likeCount > 0 && (
+                    <>
+                      <span aria-hidden="true" class="text-red-500">
+                        ♥
+                      </span>{" "}
+                      <span class="sr-only">Likes: </span>
+                      <span class="mr-2 inline-block">{post.likeCount}</span>
+                    </>
+                  )}
+                  {post.commentCount > 0 && (
+                    <>
+                      <span aria-hidden="true">💬</span>{" "}
+                      <span class="sr-only">Comments: </span>
+                      <span class="inline-block">{post.commentCount}</span>
+                    </>
+                  )}
+                </p>
+              )}
+              {post.locationName && (
+                <p>
+                  <span aria-hidden="true" class="mr-1">
+                    📍
+                  </span>{" "}
+                  <span class="sr-only">Tagged location: </span>
+                  <span>{post.locationName}</span>
+                </p>
+              )}
+            </div>
+          )
+        }
+        {
+          post.caption && (
+            <p class="card-instagram__caption-text">{post.caption}</p>
+          )
+        }
+        {
+          isParty && (
+            <span
+              class="absolute -top-8 right-8 text-6xl sm:hidden lg:inline-block lg:text-4xl xl:text-6xl"
+              aria-hidden="true"
+            >
+              🥳
+            </span>
+          )
+        }
+      </figcaption>
+    </div>
+  </figure>
+</div>
+
+<style>
+  /* The orange date that compact cameras burned into the corner of a photo. */
+  .camera-date {
+    color: #ffb43d;
+    text-shadow:
+      0 0 1px #ff5a00,
+      0 0 5px #ff5a00,
+      0 1px 2px rgb(0 0 0 / 0.8);
+  }
+</style>
