@@ -1,4 +1,6 @@
 ---
+import { random } from "es-toolkit";
+
 import type { SpotifyArtist } from "../SpotifyAudioController.astro";
 
 import { DIGIT_KEYS } from "../../helpers/digitKeys";
@@ -26,8 +28,8 @@ const imageUrl2x = artist.images[0]
   : "";
 const bpm = artist.top_track?.features?.tempo ?? 0;
 const tempoAnimationDuration = bpm > 0 ? `${1 / (bpm / 60) / 2}s` : undefined;
-const ringWearOpacity = (0.35 + Math.random() * 0.4).toFixed(2);
-const grainOpacity = Math.round((0.3 + Math.random() * 0.2) * 100) / 100;
+const ringWearOpacity = random(0.35, 0.75).toFixed(2);
+const grainOpacity = random(0.3, 0.5).toFixed(2);
 ---
 
 <article
@@ -52,7 +54,7 @@ const grainOpacity = Math.round((0.3 + Math.random() * 0.2) * 100) / 100;
 
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 z-1 rounded card-music__ring-wear slow-connection:hidden"
+    class="card-music__ring-wear pointer-events-none absolute inset-0 z-1 rounded slow-connection:hidden"
     style={`rotate: ${90 * (index % 4)}deg; opacity: ${ringWearOpacity}`}
   >
   </div>
