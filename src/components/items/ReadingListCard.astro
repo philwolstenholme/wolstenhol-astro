@@ -1,6 +1,7 @@
 ---
 import type { ReadingListCardItem } from "../../helpers/mergeReadingLists";
 
+import { getRandomOffset } from "../../helpers/getRandomOffset";
 import { getRandomRotation } from "../../helpers/getRandomRotation";
 
 const { item: article } = Astro.props as { item: ReadingListCardItem };
@@ -19,12 +20,12 @@ try {
 ---
 
 <li
-  class="expand-clickable-area reading-list-link font-serif bg-oc-yellow-2 bg-paper-grunge text-stone-900 shadow-hard border border-gray-300 rounded transition-all duration-75 hover:scale-105 hover:bg-oc-yellow-3 hover:shadow-hard-lg focus-within:scale-105 focus-within:bg-oc-yellow-3 focus-within:shadow-hard-lg slow-connection:bg-none dark:border-stone-700"
-  style={rotation ? `rotate: ${rotation}` : undefined}
+  class="expand-clickable-area group/note paper-curl flex font-serif text-stone-900 transition-transform duration-75 hover:scale-105 focus-within:scale-105"
+  style={{ "--crumple": getRandomOffset(), rotate: rotation ?? undefined }}
 >
   <a
     href={article.url}
-    class="group isolate flex min-w-0 flex-1 items-baseline space-x-3 p-4"
+    class="group isolate flex min-w-0 flex-1 items-baseline space-x-3 bg-oc-yellow-2 bg-post-it px-4 pt-6 pb-5 transition-colors duration-75 group-focus-within/note:bg-oc-yellow-3 group-hover/note:bg-oc-yellow-3"
   >
     {
       faviconUrl && (
@@ -36,7 +37,7 @@ try {
           height="16"
           loading="lazy"
           fetchpriority="low"
-          class="isolate shrink-0 rounded translate-y-0.5 size-4 overflow-clip"
+          class="size-4 shrink-0 translate-y-0.5 overflow-clip rounded mix-blend-multiply"
         />
       )
     }

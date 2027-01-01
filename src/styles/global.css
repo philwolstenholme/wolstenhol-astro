@@ -270,13 +270,72 @@ html {
     );
   }
 
-  .reading-list-link {
-    &::before {
+  /* Post-it: shaded where the glue strip holds it down, catching the light where
+   * the free end curls up. Pair with paper-curl on the parent for the shadow. */
+  .bg-post-it {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgb(120 80 0 / 0.13),
+        transparent 1.1rem,
+        transparent 62%,
+        rgb(255 255 255 / 0.5) 94%,
+        rgb(120 80 0 / 0.08)
+      ),
+      url("../assets/textures/crumple.webp");
+    background-position:
+      0 0,
+      var(--crumple, 0 0);
+    background-size: auto, 480px;
+    border-bottom-left-radius: 3rem 3px;
+    border-bottom-right-radius: 5rem 6px;
+
+    @variant slow-connection {
+      background-image: none;
+    }
+  }
+
+  /* The early-00s lifted-corner shadow: two skewed shadows tucked behind the
+   * bottom corners so the sheet seems to bow off the page. They sit at z-index
+   * -1 inside this element's own stacking context, so the paper colour has to
+   * be painted by a child rather than by the element itself. */
+  .paper-curl {
+    position: relative;
+    isolation: isolate;
+
+    &::before,
+    &::after {
       content: "";
-      inset: 0;
       position: absolute;
-      background: rgb(255 236 153 / 40%);
+      z-index: -1;
+      bottom: 0.8rem;
+      width: 46%;
+      height: 1.5rem;
       pointer-events: none;
+      box-shadow: 0 0.8rem 0.55rem rgb(0 0 0 / 0.42);
+      transition: box-shadow 75ms;
+    }
+
+    &::before {
+      left: 0.35rem;
+      rotate: -2.5deg;
+    }
+
+    &::after {
+      right: 0.35rem;
+      rotate: 3.5deg;
+    }
+
+    &:focus-within::before,
+    &:focus-within::after {
+      box-shadow: 0 1.1rem 0.8rem rgb(0 0 0 / 0.38);
+    }
+
+    @variant hover {
+      &::before,
+      &::after {
+        box-shadow: 0 1.1rem 0.8rem rgb(0 0 0 / 0.38);
+      }
     }
   }
 
@@ -466,7 +525,6 @@ a:where(:focus-visible) {
    * be a physical object uses the soft paper shadows in materials.css. -ink
    * is the bolder solid-black version for the chunky bordered panels. */
   --shadow-hard: 2px 2px 0 rgba(0, 0, 0, 0.15);
-  --shadow-hard-lg: 4px 4px 0 rgba(0, 0, 0, 0.15);
   --shadow-ink: 4px 4px 0 #000;
   --shadow-ink-lg: 6px 6px 0 #000;
 
