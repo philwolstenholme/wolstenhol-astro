@@ -39,15 +39,17 @@ const themeButtonClasses = {
     /*
     Scroller row. Buttons are positioned absolutely within this div so their
     vertical extent is bounded by the scroller height alone, not the row below.
+    Scrolling clips anything outside the list, so it has padding for the tape
+    and shadows that poke out of the cards; the negative margins cancel it out.
   */
   }
-  <div class="relative">
+  <div class="relative -mt-6 -mb-4">
     <ScrollerArrow direction="left" themeClass={themeArrowClasses[theme]} />
 
     <div class="relative overflow-x-hidden">
       <div
         x-cloak
-        class="scroller-affordance pointer-events-none absolute bottom-5 left-0 top-0 z-10 w-3 rotate-180 transform-gpu transition-transform"
+        class="scroller-affordance pointer-events-none absolute top-6 bottom-7 left-0 z-10 w-3 rotate-180 transform-gpu transition-transform"
         x-bind:class="{ '-translate-x-3': !overflowing.left }"
       >
       </div>
@@ -56,14 +58,14 @@ const themeButtonClasses = {
         x-ref="scroller"
         role="list"
         aria-label={label}
-        class="scroller-x-pad relative flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-none scroll-smooth [&::-webkit-scrollbar]:hidden scrollbar-none"
+        class="scroller-x-pad relative flex snap-x snap-mandatory gap-5 overflow-x-auto pt-6 pb-7 overscroll-x-none scroll-smooth [&::-webkit-scrollbar]:hidden scrollbar-none"
       >
         <slot />
       </ul>
 
       <div
         x-cloak
-        class="scroller-affordance pointer-events-none absolute bottom-5 right-0 top-0 z-10 w-3 transform-gpu transition-transform"
+        class="scroller-affordance pointer-events-none absolute top-6 bottom-7 right-0 z-10 w-3 transform-gpu transition-transform"
         x-bind:class="{ 'translate-x-3': !overflowing.right }"
       >
       </div>
