@@ -1,7 +1,9 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
+import { getRandomOffset } from "../../helpers/getRandomOffset";
 import { pluralise } from "../../helpers/words";
+import Staple from "../Staple.astro";
 
 const { item: star } = Astro.props as {
   item: CollectionEntry<"github-stars">["data"];
@@ -34,13 +36,15 @@ const animationDuration = (((hash >> 8) % 100) / 100 + 0.1).toFixed(2);
 
 <li
   x-data="githubCard"
+  style={`--crumple: ${getRandomOffset()}`}
   x-load="idle"
   x-on:mouseenter="replay()"
-  class="card--github expand-clickable-area shadow-hard border border-gray-300 rounded flex flex-col bg-gray-100 text-gray-900 transition-colors hover:bg-white focus-within:bg-white dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700 dark:focus-within:bg-stone-700"
+  class="card--github expand-clickable-area shadow-paper texture-crumple rounded-[1px] flex flex-col bg-gray-100 text-gray-900 transition-colors hover:bg-white focus-within:bg-white dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700 dark:focus-within:bg-stone-700"
 >
+  <Staple class="top-5 left-3" />
   <a
     href={star.html_url}
-    class="text-gray-900 bg-graph-paper font-bold font-mono p-4 flex-1 dark:text-stone-100"
+    class="text-gray-900 bg-graph-paper font-bold font-mono p-4 pl-11 flex-1 dark:text-stone-100"
     title={hasSensibleDescription ? star.description : undefined}
   >
     {star.full_name}

@@ -3,9 +3,10 @@ import clsx from "clsx";
 
 import { buildPortfolioImageUrl } from "../helpers/buildPortfolioImageUrl";
 import GrungeOverlay from "./GrungeOverlay.astro";
+import Tape from "./Tape.astro";
 
-// A portfolio screenshot stacked on top of a brand-coloured, tilted backing
-// card with the grunge texture over it. Used on the work page and in the
+// A portfolio screenshot taped on top of a tilted backing sheet of sugar paper
+// in the brand's colour, with the grunge texture over it. Used on the work page and in the
 // homepage work preview.
 interface Props {
   alt: string;
@@ -38,14 +39,14 @@ const imgAttrs = {
 } as const;
 
 const baseImgClass = clsx(
-  "rounded-2xl border-2 border-white bg-white object-cover object-top shadow-hard",
+  "rounded-xs border-4 border-white bg-white object-cover object-top shadow-paper dark:border-stone-300",
   imgClass,
 );
 ---
 
-<div class="grid">
+<div class="relative grid">
   <div
-    class="work-card__image-bg col-start-1 row-start-1 -rotate-3 transform rounded-2xl"
+    class="work-card__image-bg col-start-1 row-start-1 -rotate-3 transform rounded-xs shadow-paper texture-crumple"
     style={color ? `--brand-colour: ${color}` : ""}
   >
   </div>
@@ -67,6 +68,7 @@ const baseImgClass = clsx(
   }
   <GrungeOverlay
     subtle
-    class="relative col-start-1 row-start-1 rounded-2xl object-cover"
+    class="relative col-start-1 row-start-1 rounded-xs object-cover"
   />
+  <Tape class="-top-3.5 left-1/2 -ml-11" tilt={8} />
 </div>

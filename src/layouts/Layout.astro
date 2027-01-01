@@ -1,4 +1,5 @@
 ---
+import CoffeeStains from "../components/CoffeeStains.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import MuteToggle from "../components/MuteToggle.astro";
@@ -19,32 +20,6 @@ if (Astro.response) {
     "public, max-age=0, must-revalidate",
   );
 }
-
-// Decorative coffee-stain images scattered behind the page content. Only the
-// first is in the initial viewport, so it loads eagerly.
-const coffeeStains = [
-  {
-    class: "",
-    eager: true,
-    height: 451,
-    style: "left: -230px; top: 600px",
-    width: 500,
-  },
-  {
-    class: "object-cover object-left",
-    eager: false,
-    height: 405,
-    style: "right: 0; top: 1900px; height: 405px; width: 9%",
-    width: 112,
-  },
-  {
-    class: "-rotate-45",
-    eager: false,
-    height: 451,
-    style: "left: -230px; top: 2900px",
-    width: 500,
-  },
-];
 ---
 
 <!doctype html>
@@ -184,29 +159,7 @@ const coffeeStains = [
     </noscript>
   </head>
   <body class="bg-subtle-grunge slow-connection:bg-none dark:text-stone-200">
-    <div
-      class="pointer-events-none absolute inset-0 overflow-hidden"
-      aria-hidden="true"
-    >
-      {
-        coffeeStains.map((stain) => (
-          <img
-            class={`absolute opacity-40 mix-blend-multiply slow-connection:hidden dark:opacity-15 dark:mix-blend-screen dark:invert ${stain.class}`}
-            loading={stain.eager ? "eager" : "lazy"}
-            fetchpriority={stain.eager ? "high" : undefined}
-            decoding={stain.eager ? undefined : "async"}
-            alt=""
-            width={stain.width}
-            height={stain.height}
-            srcset="
-              /proxy/cloudinary/image/upload/c_scale,q_10,w_500,fl_progressive/v1614122419/one-offs/cup-coffee-stain-2.jpg  1x,
-              /proxy/cloudinary/image/upload/c_scale,q_10,w_1000,fl_progressive/v1614122419/one-offs/cup-coffee-stain-2.jpg 2x
-            "
-            style={stain.style}
-          />
-        ))
-      }
-    </div>
+    <CoffeeStains />
     <Header />
     {
       Astro.cookies.has("hideWipBanner") === false && (

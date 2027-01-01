@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 
 import { format as timeAgo } from "timeago.js";
 
+import { getRandomOffset } from "../../helpers/getRandomOffset";
 import { longDateFormatter } from "../../helpers/longDateFormatter";
 import { randomSubtleGrungeOpacity } from "../../helpers/textures";
 
@@ -16,7 +17,8 @@ const asteriskRotation = Math.floor(Math.random() * 360) + 1;
 ---
 
 <div
-  class="expand-clickable-area font-serif bg-foursquare shadow-hard border border-foursquare-dark rounded overflow-hidden"
+  class="expand-clickable-area font-serif overflow-hidden rounded-xs bg-foursquare shadow-paper texture-crumple"
+  style={`--crumple: ${getRandomOffset()}`}
 >
   <div class="group flex flex-col-reverse h-full">
     <div class="grow p-4 space-y-2">
@@ -84,6 +86,8 @@ const asteriskRotation = Math.floor(Math.random() * 360) + 1;
         style="background: radial-gradient(circle, rgba(255,255,255,0) 30%, rgb(0 0 0 / 40%) 100%);"
       >
       </div>
+
+      <div class="map-folds slow-connection:hidden"></div>
 
       {
         place.likedAt && (

@@ -1,0 +1,23 @@
+---
+// Ring-binder holes down the left edge of a sheet of paper. Purely decorative:
+// place inside a relative parent.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  class:list={[
+    "pointer-events-none absolute inset-y-14 left-5 flex flex-col justify-between",
+    className,
+  ]}
+>
+  {
+    Array.from({ length: 4 }, () => (
+      <span class="block size-5 rounded-full bg-(--paper-hole) shadow-[inset_1px_2px_3px_rgb(0_0_0/0.45),0_1px_0_rgb(255_255_255/0.5)] dark:shadow-[inset_1px_2px_3px_rgb(0_0_0/0.8)]" />
+    ))
+  }
+</span>

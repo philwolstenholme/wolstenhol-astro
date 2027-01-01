@@ -1,6 +1,7 @@
 ---
 import clsx from "clsx";
 
+import { getRandomOffset } from "../helpers/getRandomOffset";
 import Squiggle from "./icons/Squiggle.astro";
 
 // Shared page-title treatment (gradient-filled heading with a hand-drawn
@@ -16,9 +17,10 @@ const { size = "default", title } = Astro.props;
 
 <h1
   class={clsx(
-    "w-fit text-fill-transparent bg-binding-dark slow-connection:bg-none bg-clip-text font-serif font-bold tracking-tight",
+    "ink-worn w-fit text-fill-transparent bg-binding-dark slow-connection:bg-none bg-clip-text font-serif font-bold tracking-tight",
     size === "large" ? "text-8xl xl:text-9xl" : "text-5xl xl:text-8xl",
   )}
+  style={`--wear: ${getRandomOffset()}`}
 >
   {title}
   <Squiggle

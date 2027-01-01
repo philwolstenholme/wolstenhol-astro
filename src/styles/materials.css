@@ -1,0 +1,237 @@
+/* ─── Materials ──────────────────────────────────────────────────────────────
+ * The physical stuff the site is made of: paper stocks, creases, tape shadows,
+ * worn ink. Each section picks the object that suits its content (legal pads
+ * for blog posts, post-its for the reading list, prints for photos…), and the
+ * classes here are the raw materials those objects are built from.
+ *
+ * The textures are small WebPs holding only light and shade in their alpha
+ * channel, so they can be laid over any colour in either theme as a plain
+ * background — no blend modes or live SVG filters to repaint on scroll. */
+
+:root {
+  --paper: #fbf7ea;
+  --paper-edge: #cdc5ad;
+  --paper-core: #f4efe3;
+  --paper-rule: rgb(74 124 168 / 0.32);
+  --paper-margin: rgb(205 62 62 / 0.5);
+  /* What you see through a punched hole: the page underneath. */
+  --paper-hole: #dedcd7;
+}
+
+[data-theme="dark"] {
+  --paper: #35302a;
+  --paper-edge: #14110f;
+  --paper-core: #a59c8b;
+  --paper-rule: rgb(150 185 215 / 0.17);
+  --paper-margin: rgb(230 110 110 / 0.4);
+  --paper-hole: #1b1816;
+}
+
+@theme {
+  --color-paper: var(--paper);
+
+  /* Soft, layered shadows for anything made of paper: a tight contact shadow
+   * where the sheet touches the page plus a wider one where it lifts off.
+   * -lifted is the picked-up version for hover/focus. The flat shadow-hard is
+   * still used for buttons and other printed-on UI. */
+  --shadow-paper:
+    0 1px 1px rgb(0 0 0 / 0.22), 1px 3px 4px rgb(0 0 0 / 0.14), 2px 8px 14px -3px rgb(0 0 0 / 0.26);
+  --shadow-paper-lifted:
+    0 1px 2px rgb(0 0 0 / 0.14), 3px 8px 10px rgb(0 0 0 / 0.14),
+    6px 20px 28px -6px rgb(0 0 0 / 0.38);
+  /* A pad: the edges of two more sheets peeking out below the top one. */
+  --shadow-pad:
+    0 2px 0 -1px var(--paper), 0 3px 0 -1px var(--paper-edge), 1px 5px 0 -2px var(--paper),
+    1px 6px 0 -2px var(--paper-edge), 2px 8px 5px -1px rgb(0 0 0 / 0.24),
+    3px 14px 18px -4px rgb(0 0 0 / 0.3);
+}
+
+/* Paper that's been folded, pocketed and flattened out again. Here and below,
+ * --crumple shifts the creases so that neighbouring cards don't match. */
+@utility texture-crumple {
+  background-image: url("../assets/textures/crumple.webp");
+  background-position: var(--crumple, 0 0);
+  background-size: 480px;
+
+  @variant slow-connection {
+    background-image: none;
+  }
+}
+
+/* Scratches and dust on the dark binding card. */
+@utility texture-scuffs {
+  background-image: url("../assets/textures/scuffs.webp");
+  background-size: 900px;
+}
+
+/* The ghost of a record worn through its cardboard sleeve. */
+@utility texture-ring-wear {
+  background-image: url("../assets/textures/ring-wear.webp");
+  background-size: 100% 100%;
+}
+
+/* Ruled notepaper. Set --rule-gap to the line-height of the text that sits on
+ * it, --rule-offset to nudge the rules under the baseline, and --margin-x to
+ * place the red margin line. Larger sheets can scale the creases up with
+ * --crumple-size so the tile doesn't visibly repeat. */
+@utility bg-lined-paper {
+  --_margin: linear-gradient(
+    to right,
+    transparent calc(var(--margin-x, 2rem) - 1px),
+    var(--paper-margin) 0 calc(var(--margin-x, 2rem) + 0.5px),
+    transparent 0
+  );
+  --_rules: linear-gradient(to bottom, transparent calc(100% - 1px), var(--paper-rule) 0);
+
+  background-color: var(--paper);
+  background-image: var(--_margin), var(--_rules), url("../assets/textures/crumple.webp");
+  background-position:
+    0 0,
+    0 var(--rule-offset, 0),
+    var(--crumple, 0 0);
+  background-size:
+    100% 100%,
+    100% var(--rule-gap, 1.5rem),
+    var(--crumple-size, 480px);
+
+  @variant slow-connection {
+    background-image: var(--_margin), var(--_rules);
+  }
+}
+
+/* Post-it: shaded where the glue strip holds it down, catching the light where
+ * the free end curls up. Pair with paper-curl on the parent for the shadow. */
+@utility bg-post-it {
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgb(120 80 0 / 0.13),
+      transparent 1.1rem,
+      transparent 62%,
+      rgb(255 255 255 / 0.5) 94%,
+      rgb(120 80 0 / 0.08)
+    ),
+    url("../assets/textures/crumple.webp");
+  background-position:
+    0 0,
+    var(--crumple, 0 0);
+  background-size: auto, 480px;
+  border-bottom-left-radius: 3rem 3px;
+  border-bottom-right-radius: 5rem 6px;
+
+  @variant slow-connection {
+    background-image: none;
+  }
+}
+
+/* The early-00s lifted-corner shadow: two skewed shadows tucked behind the
+ * bottom corners so the sheet seems to bow off the page. They sit at z-index
+ * -1 inside this element's own stacking context, so the paper colour has to
+ * be painted by a child rather than by the element itself. */
+@utility paper-curl {
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: 0.8rem;
+    width: 46%;
+    height: 1.5rem;
+    pointer-events: none;
+    box-shadow: 0 0.8rem 0.55rem rgb(0 0 0 / 0.42);
+    transition: box-shadow 75ms;
+  }
+
+  &::before {
+    left: 0.35rem;
+    rotate: -2.5deg;
+  }
+
+  &::after {
+    right: 0.35rem;
+    rotate: 3.5deg;
+  }
+
+  &:focus-within::before,
+  &:focus-within::after {
+    box-shadow: 0 1.1rem 0.8rem rgb(0 0 0 / 0.38);
+  }
+
+  @variant hover {
+    &::before,
+    &::after {
+      box-shadow: 0 1.1rem 0.8rem rgb(0 0 0 / 0.38);
+    }
+  }
+}
+
+/* Creases from a map folded in six: each fold has a side in shade and a side
+ * that catches the light. */
+@utility map-folds {
+  --_fold:
+    transparent, rgb(0 0 0 / 0.12) 48%, rgb(0 0 0 / 0.34) 50%, rgb(255 255 255 / 0.32) 51%,
+    transparent;
+
+  background-image:
+    linear-gradient(to right, var(--_fold)), linear-gradient(to right, var(--_fold)),
+    linear-gradient(to bottom, var(--_fold));
+  background-position:
+    33% 0,
+    67% 0,
+    0 50%;
+  background-repeat: no-repeat;
+  background-size:
+    3.5rem 100%,
+    3.5rem 100%,
+    100% 3rem;
+}
+
+/* Wears patches of ink away, like a tired rubber stamp. Each use can shift
+ * the pattern with --wear so that no two headings are worn alike. */
+@utility ink-worn {
+  mask-image: url("../assets/textures/distress.webp");
+  mask-position: var(--wear, 0 0);
+  mask-size: 512px;
+
+  @variant slow-connection {
+    mask-image: none;
+  }
+}
+
+/* Lopsided corner radii turn a plain border into something hand-drawn. */
+@utility rounded-sketchy {
+  border-radius: 255px 12px 225px 14px / 14px 225px 12px 255px;
+}
+
+/* Embossed label-maker tape (the kind you click out one letter at a time).
+ * Takes its colour from whichever bg-* class it's paired with. */
+@utility label-tape {
+  border-radius: 1px;
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.28),
+    rgb(255 255 255 / 0.04) 22%,
+    transparent 70%,
+    rgb(0 0 0 / 0.22)
+  );
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.35),
+    1px 3px 5px rgb(0 0 0 / 0.25);
+  letter-spacing: 0.14em;
+  text-shadow:
+    0 0 1px rgb(255 255 255 / 0.7),
+    0 1px 1px rgb(0 0 0 / 0.45);
+  text-transform: uppercase;
+}
+
+/* The orange date that compact cameras burned into the corner of a photo. */
+@utility camera-date {
+  color: #ffb43d;
+  text-shadow:
+    0 0 1px #ff5a00,
+    0 0 5px #ff5a00,
+    0 1px 2px rgb(0 0 0 / 0.8);
+}

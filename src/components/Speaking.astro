@@ -3,6 +3,8 @@ import type { CollectionEntry } from "astro:content";
 
 import { getCollection } from "astro:content";
 
+import { getRandomOffset } from "../helpers/getRandomOffset";
+import { getRandomTilt } from "../helpers/getRandomTilt";
 import { sortSpeaking } from "../helpers/getSpeakingSorted";
 import HorizontalScroller from "./HorizontalScroller.astro";
 import SpeakingCard from "./items/SpeakingCard.astro";
@@ -30,7 +32,10 @@ const items = sortSpeaking(collection);
   >
     {
       items.map((item) => (
-        <li class="relative flex mb-3 shrink-0 grow-0 snap-center">
+        <li
+          class="relative flex shrink-0 grow-0 snap-center"
+          style={{ "--crumple": getRandomOffset(), rotate: getRandomTilt(1) }}
+        >
           <SpeakingCard
             item={item}
             class={

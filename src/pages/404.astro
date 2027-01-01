@@ -4,6 +4,8 @@ export const prerender = true;
 import Content from "../components/Content.astro";
 import CurvyArrow from "../components/icons/CurvyArrow.astro";
 import PageHeader from "../components/PageHeader.astro";
+import Tape from "../components/Tape.astro";
+import { getRandomTilt } from "../helpers/getRandomTilt";
 import Layout from "../layouts/Layout.astro";
 
 const suggestions = [
@@ -15,7 +17,7 @@ const suggestions = [
 
 // A slightly different lean each time the page is built keeps the note
 // looking hand-stuck, like the reading list cards.
-const noteRotation = `${(Math.random() * 2 - 1).toFixed(1)}deg`;
+const noteRotation = getRandomTilt(1.5);
 ---
 
 <Layout title="Page not found">
@@ -33,9 +35,11 @@ const noteRotation = `${(Math.random() * 2 - 1).toFixed(1)}deg`;
         </PageHeader>
 
         <div
-          class="max-w-xl border-2 border-black bg-yellow-300 bg-graph-paper p-8 shadow-ink-lg text-stone-900"
+          class="relative mt-14 max-w-xl bg-oc-yellow-3 bg-graph-paper p-8 text-stone-900 shadow-paper"
           style={`rotate: ${noteRotation}`}
         >
+          <Tape class="-top-3.5 -left-8" tilt={4} />
+          <Tape class="-top-3.5 -right-8" tilt={4} />
           <h2 class="font-serif text-2xl font-bold">
             Pages that definitely do exist
           </h2>

@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 
 import { markdownToTxt } from "markdown-to-txt";
 
+import { getRandomOffset } from "../../helpers/getRandomOffset";
 import { longDateFormatter } from "../../helpers/longDateFormatter";
 import GrungeOverlay from "../GrungeOverlay.astro";
 
@@ -16,20 +17,24 @@ const formattedDate = dateStr
   : "";
 ---
 
+{/* A legal pad: gummed green binding along the top, ruled sheets below. */}
 <li
-  class="expand-clickable-area row-span-2 gap-0 grid grid-rows-subgrid shadow-hard border border-medium-dark rounded"
+  class="expand-clickable-area row-span-2 mb-2 grid grid-rows-subgrid gap-0 shadow-pad"
+  style={`--crumple: ${getRandomOffset()}`}
 >
   <a
     href={post.canonical_url}
-    class="row-span-1 text-white bg-medium rounded-t font-bold font-serif transition-colors hocus:bg-medium-dark"
+    class="row-span-1 rounded-t-xs border-b-2 border-dotted border-black/40 bg-medium font-serif font-bold text-white transition-colors hocus:bg-medium-dark"
   >
-    <span class="relative block overflow-hidden rounded-t p-4">
+    <span class="relative block overflow-hidden rounded-t-xs p-4">
       <GrungeOverlay class="absolute inset-0 block" />
       <span class="relative">{post.title}</span>
     </span>
   </a>
-  <div class="row-span-1 p-4 border-t bg-medium/15 border-medium rounded-b">
-    <div class="text-xs mb-2 text-gray-800 dark:text-stone-300">
+  <div
+    class="row-span-1 bg-lined-paper py-3 pr-4 pl-11 leading-6 [--rule-offset:0.4rem]"
+  >
+    <div class="text-xs/6 text-gray-800 dark:text-stone-300">
       <span>
         {formattedDate}
         <span>·</span>
@@ -52,7 +57,7 @@ const formattedDate = dateStr
         )
       }
     </div>
-    <p class="text-sm line-clamp-3">
+    <p class="line-clamp-3 text-sm/6">
       {
         post.body_markdown &&
           markdownToTxt(post.body_markdown).substring(0, 300) + "..."

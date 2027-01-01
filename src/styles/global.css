@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./materials.css";
 
 :root {
   --outline-size: max(4px, 0.08em);
@@ -264,16 +265,6 @@ html {
     );
   }
 
-  .reading-list-link {
-    &::before {
-      content: "";
-      inset: 0;
-      position: absolute;
-      background: rgb(255 236 153 / 40%);
-      pointer-events: none;
-    }
-  }
-
   /* The white grungy wall texture that sits over the purple testimonial cards
    * on the original site. Used as a mix-blend-multiply <img> overlay so each
    * card can have its own randomised grunge intensity via `--opacity`. */
@@ -443,15 +434,12 @@ a:where(:focus-visible) {
   /* One step deeper again, used to step the Bluesky cards down in dark mode */
   --color-bluesky-deep: #004e97;
 
-  /* The offset, blur-less "hard" shadow used on every card on the original
-   * site. It's what gives the cards their slightly cut-out, sticker-y feel.
-   * -lg is the "lifted" version for hover/focus states, and the ink variants
-   * are the bolder solid-black shadows used on the chunky bordered panels
-   * (contact form messages, 404 note, etc.). */
+  /* The offset, blur-less "hard" shadow from the original site, for buttons
+   * and other UI that reads as printed on the page. Anything that's meant to
+   * be a physical object uses the soft paper shadows in materials.css. -ink
+   * is the bolder solid-black version for the chunky bordered panels. */
   --shadow-hard: 2px 2px 0 rgba(0, 0, 0, 0.15);
-  --shadow-hard-lg: 4px 4px 0 rgba(0, 0, 0, 0.15);
   --shadow-ink: 4px 4px 0 #000;
-  --shadow-ink-lg: 6px 6px 0 #000;
 
   @keyframes typewriter {
     from {
@@ -513,6 +501,9 @@ main section + section {
      needed the first time round; content-visibility.ts still keeps it
      accurate for that first pass. */
   contain-intrinsic-size: auto 10px auto 667px;
+  /* content-visibility brings paint containment with it, which would slice off
+     the tape, pins and tilted corners that poke out past the section. */
+  overflow-clip-margin: 2rem;
 }
 
 /* The /work page renders every portfolio entry in one unpaginated list, so
@@ -520,6 +511,7 @@ main section + section {
 main .card--portfolio + .card--portfolio {
   content-visibility: auto;
   contain-intrinsic-size: auto 10px auto 800px;
+  overflow-clip-margin: 2rem;
 }
 
 /* ─── Bluesky posts masonry grid ─────────────────────────────────────────── */
