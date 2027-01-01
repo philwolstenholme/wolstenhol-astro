@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 
 import { format as timeAgo } from "timeago.js";
 
+import { getRandomTilt } from "../../helpers/getRandomTilt";
 import { longDateFormatter } from "../../helpers/longDateFormatter";
 import { randomSubtleGrungeOpacity } from "../../helpers/textures";
 
@@ -85,7 +86,15 @@ const asteriskRotation = Math.floor(Math.random() * 360) + 1;
       >
       </div>
 
-      <div class="map-folds slow-connection:hidden"></div>
+      <div
+        class="map-folds slow-connection:hidden"
+        style={{
+          "--fold-1": getRandomTilt(4),
+          "--fold-2": getRandomTilt(4),
+          "--fold-3": getRandomTilt(2),
+        }}
+      >
+      </div>
 
       {
         place.likedAt && (
@@ -103,24 +112,27 @@ const asteriskRotation = Math.floor(Math.random() * 360) + 1;
 
 <style>
   /* Creases from a map folded in six: each fold has a side in shade and a side
-   * that catches the light. */
+   * that catches the light, and leans by its own --fold angle. The crease runs
+   * through the middle of a double-size layer, which background-position then
+   * slides into place. */
   .map-folds {
-    --_fold:
-      transparent, rgb(0 0 0 / 0.03) 48%, rgb(0 0 0 / 0.1) 50%,
-      rgb(255 255 255 / 0.09) 51%, transparent;
+    --_crease:
+      transparent calc(50% - 1.75rem), rgb(0 0 0 / 0.03) calc(50% - 1px),
+      rgb(0 0 0 / 0.1) 50%, rgb(255 255 255 / 0.09) calc(50% + 1px),
+      transparent calc(50% + 1.75rem);
 
     background-image:
-      linear-gradient(to right, var(--_fold)),
-      linear-gradient(to right, var(--_fold)),
-      linear-gradient(to bottom, var(--_fold));
+      linear-gradient(calc(90deg + var(--fold-1)), var(--_crease)),
+      linear-gradient(calc(90deg + var(--fold-2)), var(--_crease)),
+      linear-gradient(calc(180deg + var(--fold-3)), var(--_crease));
     background-position:
-      33% 0,
       67% 0,
+      33% 0,
       0 50%;
     background-repeat: no-repeat;
     background-size:
-      3.5rem 100%,
-      3.5rem 100%,
-      100% 3rem;
+      200% 100%,
+      200% 100%,
+      100% 200%;
   }
 </style>
