@@ -6,8 +6,8 @@ import GrungeOverlay from "./GrungeOverlay.astro";
 import Tape from "./Tape.astro";
 
 // A portfolio screenshot taped on top of a tilted backing sheet of sugar paper
-// in the brand's colour, with the grunge texture over it. Used on the work page and in the
-// homepage work preview.
+// in the brand's colour, with the grunge texture over it. Used on the work page
+// and in the homepage work preview.
 interface Props {
   alt: string;
   ariaLabel?: string;
@@ -70,5 +70,5 @@ const baseImgClass = clsx(
     subtle
     class="relative col-start-1 row-start-1 rounded-xs object-cover"
   />
-  <Tape class="-top-3.5 left-1/2 -ml-11" tilt={8} />
+  <Tape />
 </div>

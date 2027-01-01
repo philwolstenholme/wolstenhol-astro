@@ -10,6 +10,7 @@ import HorizontalScroller from "./HorizontalScroller.astro";
 import SpeakingCard from "./items/SpeakingCard.astro";
 import Lede from "./Lede.astro";
 import Section from "./Section.astro";
+import Tape from "./Tape.astro";
 
 interface Props {
   collection?: CollectionEntry<"speaking">[];
@@ -36,6 +37,7 @@ const items = sortSpeaking(collection);
           class="relative flex shrink-0 grow-0 snap-center"
           style={{ "--crumple": getRandomOffset(), rotate: getRandomTilt(1) }}
         >
+          <Tape />
           <SpeakingCard
             item={item}
             class={

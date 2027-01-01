@@ -2,7 +2,6 @@
 import clsx from "clsx";
 
 import GrungeOverlay from "../GrungeOverlay.astro";
-import Tape from "../Tape.astro";
 
 const { class: className, item } = Astro.props;
 
@@ -23,7 +22,6 @@ const containerClass = hasHref
 const Tag = (hasHref ? "a" : "div") as "a" | "div";
 ---
 
-<Tape class="-top-3.5 left-1/2 -ml-11" tilt={9} />
 {
   isThumbnail ? (
     <div class={outerClass}>
