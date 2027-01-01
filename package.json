@@ -61,6 +61,11 @@
     "subfont": "^7.2.3",
     "typescript": "^6.0.3"
   },
+  "overrides": {
+    "@puppeteer/browsers@0.5.0": {
+      "yargs": "^17.7.3"
+    }
+  },
   "simple-git-hooks": {
     "pre-commit": "node_modules/.bin/nano-staged"
   },
