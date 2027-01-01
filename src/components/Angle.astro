@@ -16,52 +16,53 @@ const {
 } = Astro.props;
 const As = as;
 
-// Torn-paper edge: replaces the razor-straight diagonal with a randomly
-// jittered polyline, so the dark panels look like strips of binding paper
-// torn by hand and stuck onto the page. The tear follows the same diagonal
-// as the straight version (y interpolates across --clip-padding * 2), with
-// long, unevenly spaced segments nudged a couple of px either side — enough
-// to lose the machine-cut look without reading as jagged. Regenerated per
-// build/render, so no two tears are quite the same.
-const jitter = () => (Math.random() * 4 - 2).toFixed(1);
+// Torn-paper edge: the dark panels look like strips of binding paper torn by
+// hand and stuck onto the page. The tear follows the same diagonal as the
+// straight version (y interpolates across --clip-padding * 2) but wanders off
+// it in a random walk, with a finer tremble on top for the fibres. Regenerated
+// per build/render, so no two tears are quite the same.
+interface TearPoint {
+  offset: number;
+  x: number;
+}
 
-const jitteredPoints = (
-  fromX: number,
-  toX: number,
-  yAt: (x: number) => string,
-) => {
-  const points: string[] = [];
-  const direction = fromX < toX ? 1 : -1;
-  let x = fromX + direction * (3 + Math.random() * 4);
-  while (direction === 1 ? x < toX : x > toX) {
-    points.push(`${x.toFixed(1)}% ${yAt(x)}`);
-    x += direction * (3 + Math.random() * 4);
+const createTear = (): TearPoint[] => {
+  const points: TearPoint[] = [];
+  let drift = 0;
+  let x = 0;
+  while (x < 100) {
+    // Pull back towards the diagonal so the walk never strays too far.
+    drift = drift * 0.9 + (Math.random() - 0.5) * 4;
+    points.push({ offset: drift + (Math.random() - 0.5) * 1.6, x });
+    x += 0.5 + Math.random() * 1.3;
   }
-  return points;
+  return [...points, { offset: drift, x: 100 }];
 };
 
-let tornStyle: string | undefined;
-if (torn) {
-  if (side === "bottom") {
-    // Diagonal runs from (100%, 100% - 2*padding) down-left to (0%, 100%).
-    const points = jitteredPoints(
-      100,
-      0,
-      (x) =>
-        `calc(100% - var(--clip-padding) * 2 * ${(x / 100).toFixed(3)} + ${jitter()}px)`,
-    );
-    tornStyle = `clip-path: polygon(0% 0%, 100% 0%, 100% calc(100% - var(--clip-padding) * 2), ${points.join(", ")}, 0% 100%);`;
-  } else {
-    // Diagonal runs from (0%, 2*padding) up-right to (100%, 0%).
-    const points = jitteredPoints(
-      0,
-      100,
-      (x) =>
-        `calc(var(--clip-padding) * 2 * ${(1 - x / 100).toFixed(3)} + ${jitter()}px)`,
-    );
-    tornStyle = `clip-path: polygon(0% calc(var(--clip-padding) * 2), ${points.join(", ")}, 100% 0%, 100% 100%, 0% 100%);`;
-  }
-}
+// Distance down from the top of the panel (or up from its bottom) to the tear.
+const toPolygon = (tear: TearPoint[]) => {
+  const edge = tear.map(({ offset, x }) => {
+    const slope =
+      side === "bottom" ? (x / 100).toFixed(3) : (1 - x / 100).toFixed(3);
+    const inset = `var(--clip-padding) * 2 * ${slope} + ${(offset + 5).toFixed(1)}px`;
+    const y = side === "bottom" ? `calc(100% - (${inset}))` : `calc(${inset})`;
+    return `${x.toFixed(1)}% ${y}`;
+  });
+  const farY = side === "bottom" ? "0%" : "100%";
+  return `clip-path: polygon(${edge.join(", ")}, 100% ${farY}, 0% ${farY});`;
+};
+
+// The printed surface always tears slightly short of the sheet itself, leaving
+// an uneven sliver of pale paper core showing along the edge.
+const createSurfaceTear = (sheetTear: TearPoint[]): TearPoint[] => {
+  let width = 4;
+  return sheetTear.map(({ offset, x }) => {
+    width = Math.min(9, Math.max(0.5, width + (Math.random() - 0.5) * 3.5));
+    return { offset: offset + width, x };
+  });
+};
+
+const sheetTear = torn ? createTear() : [];
 ---
 
 <style is:global>
@@ -74,6 +75,21 @@ if (torn) {
     --abs-angle: max(var(--angle), var(--angle) * -1);
     --tan-alpha: tan(var(--abs-angle));
     --clip-padding: calc(var(--full-width) * var(--tan-alpha) / 2);
+  }
+
+  /* The pale core that shows where the dark card has been torn. */
+  .angle {
+    --paper-core: #f4efe3;
+  }
+
+  [data-theme="dark"] .angle {
+    --paper-core: #a59c8b;
+  }
+
+  /* Scratches and dust on the dark card. */
+  .angle__scuffs {
+    background-image: url("../assets/textures/scuffs.webp");
+    background-size: 900px;
   }
 
   .angle--bottom {
@@ -97,11 +113,31 @@ if (torn) {
 
 <As
   {...rest}
-  style={tornStyle}
   class={clsx("angle", extraClass, {
-    "angle--top": side === "top" && !torn,
     "angle--bottom": side !== "top" && !torn,
+    "angle--top": side === "top" && !torn,
+    "relative isolate": torn,
   })}
 >
+  {
+    torn && (
+      // The shadow has to be a filter on an unclipped parent, as clip-path
+      // would cut off a box-shadow. It's promoted to its own layer so the
+      // hue-rotating links above don't cause it to be redrawn.
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-1 drop-shadow-[0_2px_4px_rgb(0_0_0/0.5)] will-change-transform"
+      >
+        <div class="size-full bg-(--paper-core)" style={toPolygon(sheetTear)}>
+          <div
+            class="size-full bg-binding-dark slow-connection:bg-none"
+            style={toPolygon(createSurfaceTear(sheetTear))}
+          >
+            <div class="angle__scuffs size-full slow-connection:hidden" />
+          </div>
+        </div>
+      </div>
+    )
+  }
   <slot />
 </As>
