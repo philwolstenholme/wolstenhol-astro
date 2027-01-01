@@ -286,6 +286,27 @@ html {
     -moz-text-fill-color: transparent;
   }
 
+  /* Embossed label-maker tape (the kind you click out one letter at a time).
+   * Takes its colour from whichever bg-* class it's paired with. */
+  .label-tape {
+    border-radius: 1px;
+    background-image: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.28),
+      rgb(255 255 255 / 0.04) 22%,
+      transparent 70%,
+      rgb(0 0 0 / 0.22)
+    );
+    box-shadow:
+      0 1px 1px rgb(0 0 0 / 0.35),
+      1px 3px 5px rgb(0 0 0 / 0.25);
+    letter-spacing: 0.14em;
+    text-shadow:
+      0 0 1px rgb(255 255 255 / 0.7),
+      0 1px 1px rgb(0 0 0 / 0.45);
+    text-transform: uppercase;
+  }
+
   .links-underline a {
     text-decoration: underline;
   }
