@@ -295,6 +295,18 @@ html {
     background-color: var(--brand-colour, rgb(252, 211, 77));
   }
 
+  /* Wears patches of ink away, like a tired rubber stamp. Each use can shift
+   * the pattern with --wear so that no two headings are worn alike. */
+  .ink-worn {
+    mask-image: url("../assets/textures/distress.webp");
+    mask-position: var(--wear, 0 0);
+    mask-size: 512px;
+
+    @variant slow-connection {
+      mask-image: none;
+    }
+  }
+
   /* Highlighter-marker effect, ported wholesale from wolstenhol.me.
    * https://max.hn/thoughts/how-to-create-a-highlighter-marker-effect-in-css */
   section:target h2,
