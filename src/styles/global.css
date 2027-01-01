@@ -211,6 +211,11 @@ html {
     }
   }
 
+  /* Lopsided corner radii turn a plain border into something hand-drawn. */
+  .rounded-sketchy {
+    border-radius: 255px 12px 225px 14px / 14px 225px 12px 255px;
+  }
+
   .expand-clickable-area {
     position: relative;
 
