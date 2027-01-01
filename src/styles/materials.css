@@ -1,26 +1,10 @@
 /* ─── Materials ──────────────────────────────────────────────────────────────
- * The physical stuff the site is made of: paper stocks, creases and
- * shadows. Each section picks the object that suits its content (legal pads
- * for blog posts, post-its for the reading list, prints for photos…), and the
- * classes here are the raw materials those objects are built from.
+ * The raw materials for anything on the site that's made of paper: creases and
+ * soft shadows.
  *
- * The textures are small WebPs holding only light and shade in their alpha
- * channel, so they can be laid over any colour in either theme as a plain
+ * The crease texture is a small WebP holding only light and shade in its alpha
+ * channel, so it can be laid over any colour in either theme as a plain
  * background — no blend modes or live SVG filters to repaint on scroll. */
-
-:root {
-  --paper: #fbf7ea;
-  --paper-edge: #cdc5ad;
-  --paper-rule: rgb(74 124 168 / 0.32);
-  --paper-margin: rgb(205 62 62 / 0.5);
-}
-
-[data-theme="dark"] {
-  --paper: #35302a;
-  --paper-edge: #14110f;
-  --paper-rule: rgb(150 185 215 / 0.17);
-  --paper-margin: rgb(230 110 110 / 0.4);
-}
 
 @theme {
   /* Soft, layered shadows for anything made of paper: a tight contact shadow
@@ -28,14 +12,9 @@
    * The flat shadow-hard is still used for buttons and other printed-on UI. */
   --shadow-paper:
     0 1px 1px rgb(0 0 0 / 0.22), 1px 3px 4px rgb(0 0 0 / 0.14), 2px 8px 14px -3px rgb(0 0 0 / 0.26);
-  /* A pad: the edges of two more sheets peeking out below the top one. */
-  --shadow-pad:
-    0 2px 0 -1px var(--paper), 0 3px 0 -1px var(--paper-edge), 1px 5px 0 -2px var(--paper),
-    1px 6px 0 -2px var(--paper-edge), 2px 8px 5px -1px rgb(0 0 0 / 0.24),
-    3px 14px 18px -4px rgb(0 0 0 / 0.3);
 }
 
-/* Paper that's been folded, pocketed and flattened out again. Here and below,
+/* Paper that's been folded, pocketed and flattened out again.
  * --crumple shifts the creases so that neighbouring cards don't match. */
 @utility texture-crumple {
   background-image: url("../assets/textures/crumple.webp");
@@ -44,34 +23,5 @@
 
   @variant slow-connection {
     background-image: none;
-  }
-}
-
-/* Ruled notepaper. Set --rule-gap to the line-height of the text that sits on
- * it, --rule-offset to nudge the rules under the baseline, and --margin-x to
- * place the red margin line. Larger sheets can scale the creases up with
- * --crumple-size so the tile doesn't visibly repeat. */
-@utility bg-lined-paper {
-  --_margin: linear-gradient(
-    to right,
-    transparent calc(var(--margin-x, 2rem) - 1px),
-    var(--paper-margin) 0 calc(var(--margin-x, 2rem) + 0.5px),
-    transparent 0
-  );
-  --_rules: linear-gradient(to bottom, transparent calc(100% - 1px), var(--paper-rule) 0);
-
-  background-color: var(--paper);
-  background-image: var(--_margin), var(--_rules), url("../assets/textures/crumple.webp");
-  background-position:
-    0 0,
-    0 var(--rule-offset, 0),
-    var(--crumple, 0 0);
-  background-size:
-    100% 100%,
-    100% var(--rule-gap, 1.5rem),
-    var(--crumple-size, 480px);
-
-  @variant slow-connection {
-    background-image: var(--_margin), var(--_rules);
   }
 }
