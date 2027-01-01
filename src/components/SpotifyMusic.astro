@@ -50,7 +50,7 @@ const { artists, randomGenres } = data.data;
     >
       {
         (artists as SpotifyArtist[]).map((artist, i) => (
-          <li tabindex="-1" class="relative mb-3 shrink-0 grow-0 snap-center">
+          <li tabindex="-1" class="relative shrink-0 grow-0 snap-center">
             <SpotifyMusicCard artist={artist} index={i} />
           </li>
         ))
