@@ -2,7 +2,6 @@ import { readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 import type { AstroIntegration, AstroIntegrationLogger } from "astro";
-import subfontBuild from "subfont";
 
 // Self-hosted, so no network round-trip is needed to resolve it (and it keeps
 // the build reproducible without a `site` in astro.config.mjs).
@@ -38,15 +37,25 @@ export const subfont = (): AstroIntegration => ({
         return;
       }
 
-      await subfontBuild(
-        {
-          canonicalRoot: CANONICAL_ROOT,
-          inPlace: true,
-          inputFiles,
-          root,
-        },
-        toConsole(logger),
-      );
+      // Imported here, not at the top of the file: subfont's assetgraph
+      // dependency replaces `global.Promise` with Bluebird as soon as it loads.
+      // Loaded with astro.config.mjs, that breaks Vite's bundler, which only
+      // accepts native promises (`Missing field \`code\``).
+      const NativePromise = globalThis.Promise;
+      try {
+        const { default: subfontBuild } = await import("subfont");
+        await subfontBuild(
+          {
+            canonicalRoot: CANONICAL_ROOT,
+            inPlace: true,
+            inputFiles,
+            root,
+          },
+          toConsole(logger),
+        );
+      } finally {
+        globalThis.Promise = NativePromise;
+      }
     },
   },
   name: "subfont",
