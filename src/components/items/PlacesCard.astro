@@ -85,6 +85,8 @@ const asteriskRotation = Math.floor(Math.random() * 360) + 1;
       >
       </div>
 
+      <div class="map-folds slow-connection:hidden"></div>
+
       {
         place.likedAt && (
           <p
@@ -98,3 +100,27 @@ const asteriskRotation = Math.floor(Math.random() * 360) + 1;
     </div>
   </div>
 </div>
+
+<style>
+  /* Creases from a map folded in six: each fold has a side in shade and a side
+   * that catches the light. */
+  .map-folds {
+    --_fold:
+      transparent, rgb(0 0 0 / 0.03) 48%, rgb(0 0 0 / 0.1) 50%,
+      rgb(255 255 255 / 0.09) 51%, transparent;
+
+    background-image:
+      linear-gradient(to right, var(--_fold)),
+      linear-gradient(to right, var(--_fold)),
+      linear-gradient(to bottom, var(--_fold));
+    background-position:
+      33% 0,
+      67% 0,
+      0 50%;
+    background-repeat: no-repeat;
+    background-size:
+      3.5rem 100%,
+      3.5rem 100%,
+      100% 3rem;
+  }
+</style>
